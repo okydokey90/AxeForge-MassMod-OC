@@ -1,0 +1,265 @@
+menu "AxeForge"
+
+    choice AF_BOARD
+        prompt "Target board"
+        default AF_BOARD_NERDQAXE
+        help
+            Each board gets its own firmware image: pinouts differ, and driving a
+            pin that belongs to another board's regulator is never safe.
+        config AF_BOARD_NERDQAXE
+            bool "NerdQaxe++ (4x BM1370)"
+        config AF_BOARD_NERDQAXEPLUS
+            bool "NerdQAxe+ (4x BM1368)"
+        config AF_BOARD_NERDOCTAXEPLUS
+            bool "NerdOctaxe+ (8x BM1368)"
+        config AF_BOARD_NERDOCTAXEGAMMA
+            bool "NerdOctaxe-gamma (8x BM1370)"
+        config AF_BOARD_NERDQX
+            bool "NerdQX (4x BM1370, die sensors)"
+        config AF_BOARD_NERDAXE
+            bool "NerdAxe (1x BM1366, T-Display-S3)"
+        config AF_BOARD_HX6
+            bool "HX-6 (6x BM1370, 2.8in SPI screen) - open hardware"
+        config AF_BOARD_SUPRAHEX
+            bool "Bitaxe Supra Hex 701/702 (6x BM1368)"
+        config AF_BOARD_ULTRAHEX
+            bool "Bitaxe Ultra Hex 302/303 (6x BM1366)"
+        config AF_BOARD_BITAXE_SUPRA
+            bool "Bitaxe Supra 400-403 (1x BM1368)"
+        config AF_BOARD_BITAXE_GAMMA
+            bool "Bitaxe Gamma 600-603 (1x BM1370)"
+        config AF_BOARD_BITAIR
+            bool "Heatbit Bitair V1.22 (1x BM1370, no display)"
+        config AF_BOARD_BITAXE_ULTRA
+            bool "Bitaxe Ultra 201-207 (1x BM1366)"
+        config AF_BOARD_BITAXE_MAX
+            bool "Bitaxe Max 102 (1x BM1397)"
+        config AF_BOARD_GAMMA_DUO
+            bool "Bitaxe Gamma Duo 650 (2x BM1370)"
+        config AF_BOARD_BITAXE_GT
+            bool "Bitaxe GT 801 (2x BM1370, 12 V)"
+        config AF_BOARD_GAMMA_HEX
+            bool "Bitaxe Gamma Hex 1300 (6x BM1370)"
+        config AF_BOARD_NAJA
+            bool "Bitaxe Naja Duo 1201 (2x BM1373)"
+        config AF_BOARD_NEXUS
+            bool "Nexus S1 (4x BM1373)"
+        config AF_BOARD_BS1
+            bool "Bitfortun BS-1 (1x BM1373)"
+        config AF_BOARD_GAIA
+            bool "NerdAxe Gaia (1x BM1373, 12 V)"
+        config AF_BOARD_BITFORGE_NANO
+            bool "BitForge Nano (2x BM1370, 12 V, no display)"
+    endchoice
+
+
+    menu "Big display (3.5in 480x320)"
+        depends on !AF_BOARD_SUPRAHEX && !AF_BOARD_ULTRAHEX && !AF_BOARD_BITAXE_SUPRA && !AF_BOARD_BITAXE_GAMMA && !AF_BOARD_BITAIR && !AF_BOARD_BITAXE_ULTRA && !AF_BOARD_GAMMA_DUO && !AF_BOARD_BITAXE_GT && !AF_BOARD_BITAXE_MAX && !AF_BOARD_BITFORGE_NANO
+        choice AF_LCD_BUS
+            prompt "Interface"
+            default AF_LCD_BUS_I80
+            config AF_LCD_BUS_I80
+                bool "8-bit parallel (i80)"
+            config AF_LCD_BUS_SPI
+                bool "SPI"
+        endchoice
+
+        choice AF_LCD_CONTROLLER
+            prompt "LCD controller"
+            default AF_LCD_ST7796
+            config AF_LCD_ST7796
+                bool "ST7796S"
+            config AF_LCD_ILI9488
+                bool "ILI9488"
+        endchoice
+
+        config AF_LCD_PIN_D0
+            int "D0 GPIO"
+            depends on AF_LCD_BUS_I80
+            default 39
+        config AF_LCD_PIN_D1
+            int "D1 GPIO"
+            depends on AF_LCD_BUS_I80
+            default 40
+        config AF_LCD_PIN_D2
+            int "D2 GPIO"
+            depends on AF_LCD_BUS_I80
+            default 41
+        config AF_LCD_PIN_D3
+            int "D3 GPIO"
+            depends on AF_LCD_BUS_I80
+            default 42
+        config AF_LCD_PIN_D4
+            int "D4 GPIO"
+            depends on AF_LCD_BUS_I80
+            default 45
+        config AF_LCD_PIN_D5
+            int "D5 GPIO"
+            depends on AF_LCD_BUS_I80
+            default 46
+        config AF_LCD_PIN_D6
+            int "D6 GPIO"
+            depends on AF_LCD_BUS_I80
+            default 47
+        config AF_LCD_PIN_D7
+            int "D7 GPIO"
+            depends on AF_LCD_BUS_I80
+            default 48
+        config AF_LCD_PIN_WR
+            int "WR (write clock) GPIO"
+            depends on AF_LCD_BUS_I80
+            default 8
+        config AF_LCD_PIN_RD
+            int "RD GPIO (held high, -1 = none)"
+            depends on AF_LCD_BUS_I80
+            default 9
+        config AF_LCD_I80_KHZ
+            int "Parallel write clock (kHz)"
+            depends on AF_LCD_BUS_I80
+            range 2000 40000
+            default 20000
+
+        config AF_LCD_PIN_SCLK
+            int "SCLK GPIO"
+            depends on AF_LCD_BUS_SPI
+            default 8
+        config AF_LCD_PIN_MOSI
+            int "MOSI (SDA) GPIO"
+            depends on AF_LCD_BUS_SPI
+            default 39
+        config AF_LCD_SPI_MHZ
+            int "SPI clock (MHz)"
+            depends on AF_LCD_BUS_SPI
+            range 10 80
+            default 40
+
+        config AF_LCD_PIN_CS
+            int "CS GPIO"
+            default 6
+        config AF_LCD_PIN_DC
+            int "DC (RS) GPIO"
+            default 7
+        config AF_LCD_PIN_RST
+            int "RST GPIO (-1 = not connected)"
+            default 5
+        config AF_LCD_PIN_BL
+            int "Backlight GPIO (-1 = always on)"
+            default 38
+        config AF_LCD_PIN_PWR
+            int "Peripheral power enable GPIO, driven high (-1 = none)"
+            default 15
+        config AF_LCD_ROTATE_180
+            bool "Rotate 180 degrees"
+            default y if AF_BOARD_NERDQX
+            default n
+        config AF_LCD_INVERT_COLORS
+            bool "Invert colors (IPS panels usually need this)"
+            default y
+        config AF_LCD_BGR
+            bool "BGR color order"
+            default y
+    endmenu
+
+    menu "Hard safety limits (auto-tuner can never exceed these)"
+        config AF_MAX_FREQ_MHZ
+            int "Max ASIC frequency (MHz)"
+            range 400 1250
+            default 625 if AF_BOARD_SUPRAHEX || AF_BOARD_NERDQAXEPLUS || AF_BOARD_NERDOCTAXEPLUS
+            default 600 if AF_BOARD_NERDAXE || AF_BOARD_BITAXE_SUPRA || AF_BOARD_BITAXE_MAX
+            default 575 if AF_BOARD_ULTRAHEX || AF_BOARD_BITAXE_ULTRA  # top of the reference firmware's BM1366 list
+            default 500 if AF_BOARD_GAMMA_DUO  # stock 400 MHz on its XP-binned chips; the 40 W cap stops it first
+            default 800 if AF_BOARD_BITAXE_GT || AF_BOARD_GAMMA_HEX || AF_BOARD_BITFORGE_NANO
+            default 1000 if AF_BOARD_NERDQX
+            default 800 if AF_BOARD_BITAXE_GAMMA
+            default 650 if AF_BOARD_BITAIR  # 25 W budget; 600 MHz drew ~19 W in skot's bring-up
+            default 700 if AF_BOARD_NAJA  # #92: 465-680 MHz run on stock AxeOS, which sets no limit
+            default 500 if AF_BOARD_NEXUS  # stock v1.0.2 stops at 450; 475 MHz / 975 mV ran clean
+            default 550 if AF_BOARD_BS1  # top of the stock frequency list
+            default 440 if AF_BOARD_GAIA  # top of the stock list; ~31 A at 1 V there
+            default 750
+        config AF_MAX_CORE_MV
+            int "Max core voltage (mV)"
+            range 1000 1500
+            default 1500 if AF_BOARD_BITAXE_MAX  # top of the reference firmware's BM1397 list
+            default 1350 if AF_BOARD_NERDQX
+            default 1250 if AF_BOARD_NAJA
+            default 1000 if AF_BOARD_NEXUS  # stock allows 1050, but that draws ~185 W, over the 170 W cap
+            default 1080 if AF_BOARD_BS1  # top of the stock voltage list
+            default 1040 if AF_BOARD_GAIA  # top of the stock voltage list
+            default 1300
+        config AF_MIN_CORE_MV
+            int "Min core voltage (mV)"
+            range 900 1200
+            default 900 if AF_BOARD_NEXUS || AF_BOARD_BS1 || AF_BOARD_GAIA
+            default 1000 if AF_BOARD_BITAXE_GAMMA || AF_BOARD_BITAIR || AF_BOARD_NAJA || AF_BOARD_GAMMA_DUO || AF_BOARD_BITAXE_GT || AF_BOARD_GAMMA_HEX || AF_BOARD_BITFORGE_NANO
+            default 1100
+        config AF_MAX_CHIP_TEMP
+            int "Tuner chip temperature ceiling (C)"
+            default 68
+        config AF_CRIT_CHIP_TEMP
+            int "Emergency shutdown chip temperature (C)"
+            default 80
+        config AF_MAX_VR_TEMP
+            int "Tuner VR temperature ceiling (C)"
+            default 95 if AF_BOARD_SUPRAHEX || AF_BOARD_ULTRAHEX
+            default 85
+        config AF_CRIT_VR_TEMP
+            int "Emergency shutdown VR temperature (C)"
+            default 105 if AF_BOARD_SUPRAHEX || AF_BOARD_ULTRAHEX
+            default 100
+        config AF_MAX_POWER_W
+            int "Max input power (W)"
+            default 120 if AF_BOARD_SUPRAHEX
+            default 90 if AF_BOARD_ULTRAHEX  # reference firmware's max_power
+            default 15 if AF_BOARD_NERDAXE
+            default 40 if AF_BOARD_BITAXE_SUPRA || AF_BOARD_BITAXE_GAMMA || AF_BOARD_GAMMA_DUO
+            default 25 if AF_BOARD_BITAXE_ULTRA || AF_BOARD_BITAXE_MAX || AF_BOARD_BITAIR  # Bitair: its own firmware's power range
+            default 60 if AF_BOARD_BITAXE_GT || AF_BOARD_BITFORGE_NANO  # Nano: ForgeOS's max power
+            default 180 if AF_BOARD_GAMMA_HEX  # reference firmware's max_power
+            # #92: stock AxeOS shows 60 W but never enforces it; its stock point (450 MHz /
+            # 1070 mV) already draws ~69 W and owners run 680 MHz at ~110 W. The cut-off
+            # at 115 % (~126 W) stays under the TPS546's own 61 A warning (~138 W at 2.27 V).
+            default 110 if AF_BOARD_NAJA
+            default 70 if AF_BOARD_NERDQAXEPLUS
+            default 130 if AF_BOARD_NERDOCTAXEPLUS
+            default 250 if AF_BOARD_NERDOCTAXEGAMMA
+            default 240 if AF_BOARD_NERDQX
+            default 130 if AF_BOARD_HX6  # its README: about 100-110 W at stock
+            default 170 if AF_BOARD_NEXUS  # stock draws ~148 W at 450 MHz; shufps' Q1373 allows 180
+            default 120 if AF_BOARD_BS1  # sold as 95 W at stock
+            default 35 if AF_BOARD_GAIA
+            default 100
+
+        comment "Rev7 boards (TPS546 regulator, detected at boot)"
+            depends on AF_BOARD_NERDQAXE
+        config AF_REV7_MAX_FREQ_MHZ
+            int "Rev7 max ASIC frequency (MHz)"
+            depends on AF_BOARD_NERDQAXE
+            range 400 1000
+            default 1000
+        config AF_REV7_MAX_POWER_W
+            int "Rev7 max power (W)"
+            depends on AF_BOARD_NERDQAXE
+            default 120
+        config AF_REV7_MAX_VR_TEMP
+            int "Rev7 tuner regulator temperature ceiling (C)"
+            depends on AF_BOARD_NERDQAXE
+            default 95
+        config AF_REV7_CRIT_VR_TEMP
+            int "Rev7 emergency shutdown regulator temperature (C)"
+            depends on AF_BOARD_NERDQAXE
+            default 105
+        comment "NerdOctaxe-gamma rev3.0+ (TPS53667 regulator, detected at boot)"
+            depends on AF_BOARD_NERDOCTAXEGAMMA
+        config AF_G67_MAX_FREQ_MHZ
+            int "TPS53667 board max ASIC frequency (MHz)"
+            depends on AF_BOARD_NERDOCTAXEGAMMA
+            range 400 1000
+            default 800
+        config AF_G67_MAX_POWER_W
+            int "TPS53667 board max power (W)"
+            depends on AF_BOARD_NERDOCTAXEGAMMA
+            default 300
+    endmenu
+
+endmenu

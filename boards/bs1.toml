@@ -1,0 +1,47 @@
+# Bitfortun BS-1: the NerdQaxe layout (ESP32-S3 module, T-Display-S3 panel, EMC2302
+# fans, TMP1075s at 0x48/0x4a/0x4b by the chips and 0x49 on the regulator, TPS53647
+# enabled on GPIO10, LDO on GPIO13, reset on GPIO1) with one BM1373 on 4 phases, fed
+# 12 V. Values from Bitfortun's published source (github.com/liaojinguu/bitfortun-BS-1,
+# boards/bitfortunqaxeplus2.cpp), a fork of shufps' NerdQAxe firmware. That source
+# still says 4 chips, copied from the NerdQAxe it started from; the board has one.
+# Their screen adds a fixed 400 GH/s to the hashrate it shows; AxeForge shows the real one.
+# Differences from the NerdQaxe found on a real board: its two TMP1075s (U37, U38)
+# do not answer at 0x48-0x4b, so the regulator's own sensor reads the VR and stands
+# in for the chip when no TMP1075 turns up; and the W5500 is on the PCB, on other
+# pins than the NerdQAxe adapter (network/w5500.h in their source).
+name = "Bitfortun BS-1"
+id = "bs1"
+kconfig = "AF_BOARD_BS1"
+family = "nerdq"
+
+[asic]
+chip = "bm1373"
+count = 1                 # one chip; the source's 4 is the NerdQAxe it was forked from
+bm1373_shufps_init = true # their firmware inits it as shufps does
+job_interval_ms = 1200
+min_freq_mhz = 250        # bottom of the stock frequency list
+diff_min = 1024
+diff_max = 4096
+
+[regulator]
+phases = 4
+imax_a = 122              # stock: round(0.85 / 48700 / 5 mOhm * 35000)
+ifault_a = 160
+init_mv = 1050            # stock: chips enumerate at max(1050 mV, target)
+temp_from_controller = true  # no TMP1075 at the regulator; the TPS53647 reads itself
+
+[ethernet]                # W5500 on the board
+sclk = 2
+mosi = 21
+miso = 16
+cs = 3
+spi_mhz = 2                # as their firmware runs it
+
+[sensors]
+proxy_die_offset_c = 10.0 # no die sensors; stock adds 10 C to the board sensors
+chip_temp_from_vr = true  # no TMP1075 found: the regulator next to the chip stands in
+
+[stock]
+freq_mhz = 425
+mv = 1010
+display_type = 1

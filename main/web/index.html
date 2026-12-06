@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a10">
+<title>AxeForge MassMod - OC Edition</title>
+<script>try{let t=localStorage.getItem("af-theme");if(t=="spatial")t="dtv";if(t)document.documentElement.dataset.theme=t;const n=localStorage.getItem("af-nav");if(n)document.documentElement.dataset.nav=n}catch(e){}</script>
+<link rel="icon" href="/favicon.ico" type="image/svg+xml">
+<style>
+:root{--bg:#070a10;--bg2:#0b1220;--panel:#0f1520;--panel2:#141c2a;--line:#1c2635;--text:#e6edf6;--dim:#9aa8bd;
+--cyan:#00e5ff;--mag:#ff2bd6;--green:#2bff88;--orange:#ff9f1c;--red:#ff3b5c;--violet:#8b5cff;--r:14px;
+--pend:#0b0f17;--g1:#00e5ff;--g2:#ff2bd6;--chart:#00e5ff;--track:#1c2635;--axis:#9aa8bd;--input:#070a10;--navbg:rgba(10,15,24,.85);--console:#03050a;--glow:#10213a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 600px at 80% -10%,var(--glow) 0,transparent 60%),linear-gradient(var(--bg),var(--bg2));
+color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+nav{background:var(--navbg);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;backdrop-filter:blur(8px);display:flex;flex-direction:column;overflow-y:auto}
+.logo{font-weight:800;font-size:22px;letter-spacing:1px;padding:4px 10px 18px}.logo b{color:var(--cyan)}.logo i{color:var(--mag);font-style:normal}.logo .massmod{font-size:11px;font-weight:800;letter-spacing:.35px;color:var(--green);margin-left:7px;vertical-align:middle}
+nav button{all:unset;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;color:var(--dim);cursor:pointer;font-weight:600;margin-bottom:2px}
+nav button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{background:var(--panel);color:var(--text)}
+nav button.on{background:linear-gradient(90deg,rgba(0,229,255,.16),transparent);color:var(--cyan);box-shadow:inset 3px 0 var(--cyan)}
+nav .tog{width:auto;margin:0 0 12px;color:var(--dim)}nav .foot{margin-top:auto;padding:16px 10px 0;color:var(--dim);font-size:12px}
+header .logo{font-size:20px;padding:0 14px 0 0;border-right:1px solid var(--line);line-height:1}
+@media(min-width:721px){html[data-nav=rail] .app{grid-template-columns:64px minmax(0,1fr)}html[data-nav=rail] nav{padding:18px 8px}html[data-nav=rail] nav button{justify-content:center;padding:10px}html[data-nav=rail] nav button>span,html[data-nav=rail] nav .foot{display:none}}
+nav .foot a{color:inherit;text-decoration:underline dotted}nav .foot a:hover{color:var(--text)}
+main{padding:22px clamp(14px,3vw,34px) 90px;max-width:1280px;width:100%;min-width:0}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+header h1{font-size:20px;margin:0;flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border:1px solid currentColor;background:color-mix(in srgb,currentColor 14%,transparent)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:p 1.6s infinite}@keyframes p{50%{opacity:.25}}
+.meta{color:var(--dim);font-size:12px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.mb{margin-bottom:14px}
+.card{background:linear-gradient(var(--panel),var(--pend));border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
+.card h3{margin:0 0 10px;font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.accent{position:absolute;left:0;top:16px;width:3px;height:16px;border-radius:0 3px 3px 0}
+.big{font-size:30px;font-weight:750;letter-spacing:-.5px}.big small{font-size:14px;color:var(--dim);font-weight:600;margin-left:3px}
+.sub{color:var(--dim);font-size:12px;margin-top:2px}
+.bar{height:5px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;transition:width .6s}
+.meter{display:grid;justify-items:center}.meter svg{width:100%;max-width:190px;height:auto;display:block;overflow:visible}
+.meter .track{fill:none;stroke:var(--track);stroke-width:10;stroke-linecap:round}.meter .fill{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .6s,stroke .6s}
+.meter .tick{stroke:var(--text);stroke-width:1.5;opacity:.55}.meter .tick.soft{stroke-dasharray:2 2;opacity:.4}.meter .tl{font-size:9px;fill:var(--dim);font-weight:700}
+.meter .v{font-size:30px;font-weight:750;letter-spacing:-.5px;fill:var(--text)}.meter .u{font-size:12px;fill:var(--dim);font-weight:600}
+#tele:not(.bars) .tb{display:none}#tele:not(.bars) .sub{text-align:center}#tele.bars .meter{display:none}
+.zone{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-top:-2px}.zone i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.hero{display:grid;grid-template-columns:240px 1fr;gap:14px;margin-bottom:14px}
+.gauge{display:grid;place-items:center;padding:10px}
+.gauge svg{width:210px;height:210px}.gauge .v{font-size:40px;font-weight:800;fill:var(--text)}.gauge .u{font-size:15px;fill:var(--cyan);font-weight:700}.gauge .s{font-size:11px;fill:var(--dim)}
+.chart{height:150px;width:100%}
+.chips .card .big{color:var(--cyan)}
+.outs{margin-top:8px;font-size:12px;color:var(--dim)}.outs div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid var(--line)}
+.outs b{color:var(--green)}.outs span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,monospace}
+.tag{font-size:10px;padding:2px 7px;border-radius:6px;background:var(--panel2);color:var(--dim);font-weight:700;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}.kv div:nth-child(odd){color:var(--dim)}.kv div:nth-child(even){text-align:right;font-weight:600;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.tune{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tune .pill{color:var(--violet)}
+section{display:none}section.on{display:block;animation:f .25s}@keyframes f{from{opacity:0;transform:translateY(4px)}}
+form .card{margin-bottom:14px}
+label{display:block;font-size:12px;font-weight:600;color:var(--dim);margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;background:var(--input);border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:14px;outline:none;transition:border .2s;font-family:inherit}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.switch:last-child{border:0}.switch b{display:block;font-weight:600}.switch span{color:var(--dim);font-size:12px}
+.tg{appearance:none;width:44px;height:24px;border-radius:12px;background:var(--line);position:relative;cursor:pointer;flex:none;padding:0;border:0}
+.tg::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.tg:checked{background:var(--cyan)}.tg:checked::after{left:23px}
+input[type=range]{padding:0;height:6px;accent-color:var(--cyan);background:none;border:0;box-shadow:none}
+.rv{float:right;color:var(--cyan);font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.btn{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px;font-weight:700;background:var(--cyan);color:#001318;transition:transform .1s,filter .2s;font-size:14px;text-align:center}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.warn{background:var(--red);color:#fff}.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.note{color:var(--dim);font-size:12px;margin-top:10px}
+.pbars{display:flex;align-items:flex-end;gap:1px;height:56px;margin-top:12px}
+.pbars:empty{display:none}
+.pbars i{flex:1;min-width:1px;background:var(--cyan);border-radius:1px 1px 0 0;opacity:.85}
+.pbars i.hi{background:var(--red)}
+.pbars i:first-child{outline:1px solid var(--text)}
+.info{background:rgba(139,92,255,.1);border:1px solid rgba(139,92,255,.4);border-radius:12px;padding:12px 14px;color:#d9ccff;font-size:13px;margin-bottom:14px}
+.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+pre.toml{background:var(--panel2);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.lim div{background:var(--panel2);border-radius:10px;padding:10px}.lim b{display:block;font-size:18px}.lim span{font-size:11px;color:var(--dim)}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--dim);cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--cyan);color:var(--text)}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px;display:none}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--mag))}
+#axm{position:fixed;right:20px;bottom:20px;z-index:6;display:flex;align-items:center;gap:12px;max-width:300px;padding:12px 38px 12px 12px;border-radius:16px;
+ background:linear-gradient(var(--panel2),var(--panel2)) padding-box,linear-gradient(135deg,var(--g1),var(--g2)) border-box;border:1px solid transparent;
+ color:var(--text);text-decoration:none;box-shadow:0 12px 32px #0007;animation:axmin .5s ease-out .8s both;transition:transform .2s,box-shadow .2s}
+#axm:hover{transform:translateY(-3px);box-shadow:0 16px 40px #000a,0 0 24px color-mix(in srgb,var(--g1) 30%,transparent)}
+#axm .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+#axm b{display:block;font-size:14px}#axm span{display:block;font-size:12px;color:var(--dim);line-height:1.35}
+#axm .x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:8px;background:transparent;color:var(--dim);cursor:pointer;font-size:16px;line-height:1}
+#axm .x:hover{background:var(--line);color:var(--text)}#axm.off{display:none}
+@keyframes axmin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:720px){#axm{right:12px;bottom:84px;max-width:240px;padding:10px 34px 10px 10px}#axm .ic{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){#axm{animation:none;transition:none}}
+#findbtn{color:var(--dim);cursor:pointer;font-family:inherit}#findbtn:hover,#findbtn.on{color:var(--g1)}#findbtn.on{animation:findpulse .8s steps(2) infinite}
+@keyframes findpulse{50%{opacity:.45}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:12px;transition:.3s;z-index:20;box-shadow:0 10px 30px #0008}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.banner{display:none;background:rgba(255,59,92,.14);border:1px solid var(--red);color:#ffd5dc;padding:10px 14px;border-radius:12px;margin-bottom:14px}
+.banner.upd{background:color-mix(in srgb,var(--g1) 12%,transparent);border-color:var(--g1);color:var(--text);align-items:center;gap:12px;flex-wrap:wrap}
+.banner.upd.on{display:flex}.banner.upd #updtxt{flex:1;min-width:200px}.banner.upd .ub{display:flex;gap:8px;align-items:center}
+.banner.upd .x{border:0;background:transparent;color:var(--dim);font-size:18px;cursor:pointer;width:28px;height:28px;border-radius:8px}.banner.upd .x:hover{background:var(--line);color:var(--text)}
+.wx{display:flex;align-items:center;gap:14px}.wx .t{font-size:34px;font-weight:800}
+/* blocks */
+.cubes{display:flex;gap:14px;align-items:flex-end;overflow-x:auto;padding:6px 2px 4px}
+.cube{flex:none;width:104px;text-align:center}
+/* centred when the row fits, still scrolls from the first cube when it does not */
+.cubes>:first-child{margin-left:auto}.cubes>:last-child{margin-right:auto}.cube .t{font-size:11px;color:var(--dim);margin-bottom:6px}
+.cube .f{height:104px;border-radius:8px;padding:10px 6px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:6px -6px 0 rgba(255,255,255,.06);font-size:12px}
+.cube .f b{font-size:15px}.sep{flex:none;width:2px;height:120px;background:linear-gradient(var(--cyan),transparent);margin:0 4px;align-self:center}
+.hash{font:600 14px/1.6 ui-monospace,Consolas,monospace;word-break:break-all;color:var(--dim)}.hash em{font-style:normal;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+/* pools */
+.pool{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:linear-gradient(var(--panel),var(--pend));margin-bottom:14px}
+.pool.off{opacity:.6}.pool .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim);flex:none}.dot.ok{background:var(--green);box-shadow:0 0 8px var(--green)}.dot.wait{background:var(--orange)}
+.pool .hd b{flex:1;font-size:15px}
+.pstat{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:12px;margin:4px 0 2px}.pstat span b{color:var(--text)}
+/* screen preview + editor */
+.screen{background:#000;border-radius:12px;padding:10px;border:1px solid var(--line);display:inline-block;max-width:100%}
+.screen img{display:block;width:480px;max-width:100%;image-rendering:pixelated;border-radius:4px;aspect-ratio:480/320;background:#05070b}
+.screen img.small{width:320px;aspect-ratio:320/170}
+.plist{list-style:none;margin:0;padding:0}.plist li{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--panel2)}
+.plist li b{flex:1;font-weight:600}.plist li.dis b{color:var(--dim)}
+.ed-wrap{display:grid;grid-template-columns:1fr 250px;gap:14px}
+.canvas{position:relative;width:100%;aspect-ratio:480/272;background:var(--input);border:1px solid var(--line);border-radius:10px;
+background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:calc(100%/12) calc(100%/8);touch-action:none;user-select:none}
+.wd{position:absolute;padding:2px;cursor:grab}.wd>div{height:100%;background:linear-gradient(var(--panel),var(--pend));border:1px solid var(--line);border-radius:7px;padding:5px 7px;overflow:hidden;position:relative}
+.wd.sel>div{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,229,255,.3)}.wd .c{font-size:10px;color:var(--dim);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.wd .v{font-weight:750;font-size:clamp(11px,2vw,22px);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wd .rs{position:absolute;right:2px;bottom:2px;width:14px;height:14px;cursor:nwse-resize;border-right:3px solid var(--cyan);border-bottom:3px solid var(--cyan);border-radius:0 0 6px 0;opacity:.7}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:330px;overflow-y:auto}.pal button{all:unset;cursor:pointer;padding:7px 8px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:600}
+.pal button:hover{border-color:var(--cyan)}
+.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}.seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:7px;font-weight:700;font-size:13px;color:var(--dim)}.seg button.on{background:var(--cyan);color:#001318}.seg.xs{border-radius:8px;padding:2px}.seg.xs button{padding:3px 9px;font-size:11px;border-radius:6px}
+/* logs */
+.console{background:var(--console);border:1px solid var(--line);border-radius:10px;height:420px;overflow:auto;padding:10px 12px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.console .lt{color:var(--dim)}.console .E{color:var(--red)}.console .W{color:var(--orange)}.console .I{color:#9fb0c6}.console .D{color:var(--dim)}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.ed-wrap{grid-template-columns:1fr}}
+@media(max-width:720px){.app{grid-template-columns:1fr}
+nav{position:fixed;bottom:0;top:auto;height:auto;width:100%;display:flex;flex-direction:row;overflow-x:auto;padding:6px;border-right:0;border-top:1px solid var(--line);z-index:5}
+nav .foot,nav .tog{display:none}nav button{flex-direction:column;gap:3px;font-size:10px;padding:8px 10px;width:auto;flex:1;min-width:62px;justify-content:center}
+nav button.on{box-shadow:inset 0 -2px var(--cyan)}.g3,.g2{grid-template-columns:1fr}main{padding-bottom:100px}}
+/* phones: all eight tabs fit across the bottom bar, and the Swarm table keeps to the
+   columns that matter so nothing important sits off-screen */
+@media(max-width:560px){
+nav{padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+nav button{min-width:0;flex:1 1 0;padding:6px 0;font-size:9px;white-space:nowrap}
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.long{display:none}
+.card h3{flex-wrap:wrap}#logf{flex:1;min-width:0}
+#swt th:nth-child(2),#swt td:nth-child(2),#swt th:nth-child(n+6):not(:last-child),#swt td:nth-child(n+6):not(:last-child){display:none}
+#swt{font-size:13px}#swt td,#swt th{padding:8px 4px}#swt .sub{white-space:normal}}
+
+/* ---------- DTV: DTV Electronics, First Supporter. The AxeMobile look: AMOLED black, white text,
+   DTV orange, and a live black hole behind the pages (the #bh canvas, drawn by dtvBH below). */
+html[data-theme=dtv]{--bg:#000;--bg2:#000;--panel:rgba(8,8,8,.74);--panel2:rgba(22,22,22,.86);--pend:rgba(4,4,4,.7);
+--line:rgba(255,128,0,.28);--text:#f2f2f2;--dim:#8c8c8c;--cyan:#ff8000;--mag:#c2570a;--green:#00cc88;--orange:#ff8000;--red:#f0434f;
+--violet:#ff9a3d;--input:rgba(0,0,0,.65);--navbg:rgba(0,0,0,.78);--console:#000;--glow:#000;
+--g1:#ff8000;--g2:#c2570a;--chart:#ff8000;--track:rgba(255,128,0,.16);--axis:#8c8c8c}
+html[data-theme=dtv] body{background:#000}
+#bh{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
+html[data-theme=dtv] #bh.on{display:block}
+html[data-theme=dtv] .card,html[data-theme=dtv] .pool{background:rgba(6,6,6,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ border:1px solid rgba(255,128,0,.3);animation:dtvpulse 4s ease-in-out infinite;transition:border-color .3s}
+html[data-theme=dtv] .card:hover{border-color:rgba(255,128,0,.8)}
+@keyframes dtvpulse{0%,100%{box-shadow:0 0 12px rgba(255,255,255,.05);border-color:rgba(255,128,0,.3)}50%{box-shadow:0 0 20px rgba(255,255,255,.11);border-color:rgba(255,128,0,.5)}}
+@media (prefers-reduced-motion:reduce){html[data-theme=dtv] .card,html[data-theme=dtv] .pool{animation:none}}
+html[data-theme=dtv] nav{background:rgba(0,0,0,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-right:1px solid rgba(255,128,0,.3)}
+html[data-theme=dtv] nav button.on{background:linear-gradient(90deg,rgba(255,128,0,.16),transparent);color:#ff8c1a;box-shadow:inset 3px 0 #ff8000}
+html[data-theme=dtv] .logo b{color:#fff}html[data-theme=dtv] .logo i{color:#ff8000}
+html[data-theme=dtv] .btn{background:rgba(255,128,0,.08);color:#ff8c1a;border:1px solid rgba(255,128,0,.6);font-weight:600}
+html[data-theme=dtv] .btn:hover{background:rgba(255,128,0,.16);box-shadow:0 4px 16px rgba(255,255,255,.14)}
+html[data-theme=dtv] .btn.alt{background:transparent;color:#f2f2f2;border:1px solid rgba(255,255,255,.25)}
+html[data-theme=dtv] .btn.warn{background:var(--red);color:#fff;border:0}
+/* ---------- Paper: minimal, e-ink style. Ink on paper, hairline rules, no glow, no motion. */
+html[data-theme=ember]{--bg:#0a0a0b;--bg2:#0a0a0b;--panel:#131316;--panel2:#1a1a1f;--pend:#131316;--line:#232328;--text:#ededef;--dim:#9a9aa3;
+--cyan:#f7931a;--mag:#ffb35c;--green:#3ecf8e;--orange:#e3b341;--red:#f0564a;--violet:#f7931a;--input:#0a0a0b;--navbg:rgba(10,10,11,.88);--console:#070708;--glow:#2a1906;
+--g1:#f7931a;--g2:#ffb35c;--chart:#f7931a;--track:#232328;--axis:#9a9aa3}
+html[data-theme=paper]{color-scheme:light;--bg:#f3f1ea;--bg2:#f3f1ea;--panel:#fbfaf5;--panel2:#ece9e0;--pend:#fbfaf5;--line:#1b1b1b;
+--text:#141414;--dim:#5e5e5a;--cyan:#141414;--mag:#141414;--green:#141414;--orange:#141414;--red:#b3261e;--violet:#141414;
+--input:#fffffc;--navbg:#f3f1ea;--console:#fbfaf5;--glow:transparent;--r:3px;
+--g1:#141414;--g2:#141414;--chart:#141414;--track:#dcd8ce;--axis:#5e5e5a}
+html[data-theme=paper] *{box-shadow:none!important;text-shadow:none!important;animation:none!important}
+html[data-theme=paper] [filter]{filter:none}
+html[data-theme=paper] body{background:var(--bg)}
+html[data-theme=paper] .big,html[data-theme=paper] .gauge .v,html[data-theme=paper] .meter .v,html[data-theme=paper] .logo{font-family:Georgia,"Iowan Old Style",serif;font-weight:700;letter-spacing:0}
+html[data-theme=paper] .card,html[data-theme=paper] .pool{border-width:1.5px}
+html[data-theme=paper] .card h3{color:var(--text);border-bottom:1px solid var(--line);padding-bottom:6px}
+html[data-theme=paper] .accent{display:none}
+html[data-theme=paper] nav{border-right:1.5px solid var(--line)}
+html[data-theme=paper] nav button.on{background:none;color:var(--text);border-left:3px solid var(--line);border-radius:0}
+html[data-theme=ember] .btn{color:#0a0a0b}
+html[data-theme=ember] .card>.accent{background:var(--cyan)!important}
+html[data-theme=ember] .btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
+html[data-theme=ember] .btn.warn{background:var(--red);color:#fff;border:0}
+html[data-theme=paper] .btn{background:var(--text);color:var(--bg)}
+html[data-theme=paper] .btn.alt{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+html[data-theme=paper] .btn.warn{background:var(--red);color:#fff}
+html[data-theme=paper] .seg button.on{color:var(--bg)}
+html[data-theme=paper] .tg{background:#cfcbc0}html[data-theme=paper] .tg:checked{background:var(--text)}
+html[data-theme=paper] .tg::after{background:var(--bg)}
+html[data-theme=paper] .bar{background:#dcd8ce}
+html[data-theme=paper] .info{background:transparent;border:1.5px dashed var(--line);color:var(--text)}
+html[data-theme=paper] .banner{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+html[data-theme=paper] .dot.ok{background:var(--text)}html[data-theme=paper] .dot.wait{background:transparent;border:1.5px solid var(--text)}
+html[data-theme=paper] .hash em{color:var(--text);font-weight:800;text-decoration:underline}
+html[data-theme=paper] .cube .f{background:var(--panel)!important;color:var(--text);border:1.5px solid var(--line)}
+html[data-theme=paper] .sep{background:var(--line)}
+html[data-theme=paper] .console .I{color:var(--text)}html[data-theme=paper] .console .W,html[data-theme=paper] .console .E{color:var(--text);font-weight:700}
+html[data-theme=paper] .canvas{background-image:linear-gradient(rgba(0,0,0,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px)}
+html[data-theme=paper] .screen{background:#fff}
+html[data-theme=paper] .prog i{background:var(--text)}
+html[data-theme=paper] .pill{background:transparent}
+/* swarm */
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-size:11px;color:var(--dim);font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl tr:last-child td{border-bottom:0}
+.tbl td.r,.tbl th.r{text-align:right}.tbl tr.off td{opacity:.5}.tbl a{color:var(--cyan);text-decoration:none;font-weight:600}
+.fanst{font-size:12px;color:var(--dim);margin-top:2px}
+/* self-test, scan list, login */
+.st{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline;margin-top:6px}
+.st b{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim);text-align:center}
+.st b.pass{color:var(--green)}.st b.fail{color:var(--red)}.st b.warn,.st b.run{color:var(--orange)}
+.st span{font-size:13px}.st span i{display:block;font-style:normal;color:var(--dim);font-size:12px}
+.wl{display:flex;flex-direction:column;gap:4px;margin-top:8px}.wl button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:var(--track);border:0;color:var(--text);padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit}
+.wl button span{color:var(--dim);font-size:12px;white-space:nowrap}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin-top:8px}.checks label{display:flex;gap:8px;align-items:center;margin:0;font-size:13px}.checks input{width:auto}
+.qr{background:#fff;padding:8px;border-radius:10px;width:200px;max-width:100%;margin-top:10px}.qr svg{display:block;width:100%;height:auto}
+#login{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#login.on{display:flex}#login .card{max-width:360px;width:100%}
+html[data-scr=oled] .lcd{display:none!important}html:not([data-scr=oled]) .oled{display:none!important}
+
+/* Hardware guide: self-contained offline identification reminders with optional source-linked photos. */
+.hw-ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0}
+.hw-ref-card{border:1px solid var(--border);border-radius:10px;padding:12px;min-width:0}
+.hw-ref-photo{display:block;object-fit:contain;max-height:270px;max-width:100%;width:100%;margin:9px auto;border-radius:8px}
+.hw-ref-photo[hidden]{display:none}
+.hw-offline{border:1px dashed var(--border);min-height:135px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;border-radius:8px;padding:12px;background:rgba(120,160,190,.05)}
+.hw-offline span{letter-spacing:.09em;font-size:12px;font-weight:700}
+.hw-offline strong{font-size:15px}
+.hw-offline small{font-size:11px;max-width:240px;line-height:1.4;opacity:.8}
+.hw-offline[hidden]{display:none}
+</style></head>
+<body><canvas id="bh" aria-hidden="true"></canvas><div class="app">
+<nav id="nav">
+<button type="button" class="tog" id="navtog" onclick="navRail()" title="Collapse menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button data-t="dash" class="on"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg><span>Dashboard</span></button>
+<button data-t="pools"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg><span>Pools</span></button>
+<button data-t="tuning"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Tuning</span></button>
+<button data-t="swarm"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.3 15.8M13.2 7.2l4.5 8.6M7.5 18h9"/></svg><span>Swarm</span></button>
+<button data-t="display"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Display</span></button>
+<button data-t="clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Clock<span class="long"> &amp; data</span></span></button>
+<button data-t="network"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M2 9a15 15 0 0120 0"/><circle cx="12" cy="19.5" r=".8"/></svg><span>Network</span></button>
+<button data-t="system"><svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg><span>System</span></button>
+<div class="foot" id="navfoot"></div>
+</nav>
+<main>
+<header><div class="logo"><b>AXE</b><i>FORGE</i><small class="massmod">MassMod · OC Edition</small></div><h1 id="title">Dashboard</h1><span class="pill" id="st" style="color:var(--dim)">…</span><span class="pill" id="ocpill" style="display:none;color:var(--orange);cursor:pointer" title="Overclocked: the tuner and manual settings may go past this board&#x27;s stock limits. Click for Tuning → Overclock." onclick="tab('tuning')">Overclocked</span><button class="pill" id="findbtn" type="button" title="Blink this miner's screen (or LED) for 30 s, to tell which box on the shelf it is" onclick="findMe()">Find</button><span class="meta" id="up"></span></header>
+<div class="banner" id="fault"></div>
+<div class="banner upd" id="updban"><span id="updtxt"></span><span class="ub"><a class="btn sm" id="updlink" target="_blank" rel="noopener">What's new</a><button class="btn alt sm" type="button" id="updnow" onclick="updNow()">Update now</button><button class="x" type="button" aria-label="Close" title="Hide until the next release" onclick="updClose()">&times;</button></span></div>
+
+<!-- ============================== DASHBOARD -->
+<section id="dash" class="on">
+<div class="hero">
+ <div class="card gauge"><svg viewBox="0 0 220 220">
+  <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <path id="garcbg" fill="none" style="stroke:var(--track)" stroke-width="14" stroke-linecap="round"/>
+  <path id="garc" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" filter="url(#glow)"/>
+  <text x="110" y="112" text-anchor="middle" class="v" id="hrv">--</text>
+  <text x="110" y="138" text-anchor="middle" class="u" id="hru">TH/s</text>
+  <text x="110" y="196" text-anchor="middle" class="s" id="hrs"></text></svg></div>
+ <div class="card"><h3><span id="ctitle">Hashrate · last hour</span><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+  <span class="seg xs" id="metseg"><button data-m="hashrate" class="on">Hashrate</button><button data-m="temp">Temp</button><button data-m="power">Power</button></span>
+  <span class="seg xs" id="rangeseg"><button data-r="hour" class="on">1 h</button><button data-r="day">24 h</button></span></span></h3>
+  <svg class="chart" id="chart" preserveAspectRatio="none"></svg><p class="note" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span id="cnote"></span><span class="tag" id="eff">--</span></p></div>
+</div>
+<div class="grid g4 mb" id="tele">
+ <div class="card"><i class="accent" style="background:var(--orange)"></i><h3>ASIC temp</h3><div class="meter" id="m-ct"></div><div class="big tb" id="ct">--</div><div class="sub" id="cts"></div><div class="bar tb"><i id="ctb" style="background:var(--orange)"></i></div></div>
+ <div class="card"><i class="accent" style="background:var(--violet)"></i><h3>VR temp</h3><div class="meter" id="m-vt"></div><div class="big tb" id="vt">--</div><div class="sub" id="vts"></div><div class="bar tb"><i id="vtb" style="background:var(--violet)"></i></div></div>
+ <div class="card"><i class="accent" style="background:var(--mag)"></i><h3>Power</h3><div class="meter" id="m-pw"></div><div class="big tb" id="pw">--</div><div class="sub" id="pws"></div><div class="bar tb"><i id="pwb" style="background:var(--mag)"></i></div></div>
+ <div class="card"><i class="accent" style="background:var(--cyan)"></i><h3>Fan</h3><div class="meter" id="m-fn"></div><div class="big tb" id="fn">--</div><div class="sub" id="fns"></div><div class="bar tb"><i id="fnb" style="background:var(--cyan)"></i></div></div>
+</div>
+<div class="grid g4 chips mb" id="chips"></div>
+<div class="card mb"><h3>Blocks <span class="tag" id="fees">--</span></h3><div class="cubes" id="cubes"></div></div>
+<div class="grid g2 mb">
+ <div class="card"><h3>Now mining <span class="tag" id="nmpool">--</span></h3>
+  <div class="big" id="nmh">--</div>
+  <div class="kv" style="margin-top:12px"><div>Block reward</div><div id="nmrew">--</div><div>Transactions</div><div id="nmtx">--</div><div>Previous block</div><div id="nmprev" class="hash" style="font-size:11px">--</div>
+  <div>Payout</div><div id="nmpay" title="Who a block found on this template would pay. Solo pools pay the address in your username.">--</div></div>
+  <div class="outs" id="nmouts"></div></div>
+ <div class="card"><h3>Live share hash <span class="tag" id="lhd">--</span></h3><div class="hash" id="lh">waiting for the first share…</div>
+  <div class="sub" style="margin-top:8px" id="lhn"></div>
+  <div class="kv" style="margin-top:12px"><div>Block height</div><div id="lhht">--</div><div>Network difficulty</div><div id="lhnd">--</div></div>
+  <div class="sub" style="margin-top:10px" title="The coinbase input script as text, dots for bytes that are not printable: BIP34 height, the pool's tag, then the extranonce (extranonce2 as zeros, it changes with every job). Hover the line for the hex.">ScriptSig</div>
+  <div class="hash" style="font-size:11px" id="lhsig">--</div></div>
+</div>
+<div class="grid g2 mb">
+ <div class="card"><h3>Power bill &amp; solo odds <span class="tag" id="enfrom">--</span></h3>
+  <div class="kv"><div>Today</div><div id="entoday">--</div><div>Per day at this power</div><div id="enday">--</div><div>Since <span id="ensince">--</span></div><div id="entotal">--</div>
+  <div>Solo block today</div><div id="odday">--</div><div>Solo block this month</div><div id="odmonth">--</div><div>Solo block this year</div><div id="odyear">--</div><div>Expected solo interval</div><div id="odevery">--</div></div>
+  <p class="note" id="ennote"></p></div>
+ <div class="card"><h3>Heatsink <span class="tag" id="dustst">learning</span></h3>
+  <div class="kv"><div>Chips</div><div id="dustt">--</div><div>Fan</div><div id="dustf">--</div></div>
+  <p class="note" id="dustnote"></p>
+  <div class="btns" id="dustbtn" style="display:none"><button class="btn sm" onclick="act('/api/dust','{}')">Done, I cleaned it</button></div></div>
+</div>
+<div class="grid g2 mb">
+ <div class="card"><h3>Tuning</h3><div class="tune"><span class="pill" id="tph">--</span><b id="tpt"></b></div><div class="sub" id="tnote" style="margin-top:8px"></div><div class="bar"><i id="tbar" style="background:var(--violet)"></i></div>
+  <div class="kv" style="margin-top:12px"><div>Best point</div><div id="tbest">--</div><div>Steps tested</div><div id="tsteps">0</div></div></div>
+ <div class="card"><h3>Pools <span class="tag" id="pmode">--</span></h3><div id="pmini"></div>
+  <div class="kv" style="margin-top:10px"><div title="Highest share difficulty ever, kept across reboots">Best share, all time</div><div id="pbest">--</div><div title="Highest share difficulty since this boot">Best share, since boot</div><div id="pbests">--</div><div>Blocks found</div><div id="pblk">0</div><div title="ICMP ping to the pool in use, every 5 s. Loss over the last 20.">Network ping</div><div id="pnet">--</div><div title="From sending a share to the pool's answer, last share">Share response</div><div id="presp">--</div></div></div>
+</div>
+<div class="grid g2">
+ <div class="card"><h3>Weather</h3><div class="wx"><div id="wxi" style="width:48px;height:48px;flex:none"></div><div class="t" id="wxt">--</div><div><b id="wxc"></b><div class="sub" id="wxl"></div></div></div>
+  <div class="sub" id="wxd" style="margin-top:8px"></div>
+  <div id="wxdays" style="display:flex;gap:10px;margin-top:12px"></div></div>
+ <div class="card"><h3>This miner</h3>
+  <div class="kv"><div>Uptime</div><div id="kup">--</div><div>Wi-Fi</div><div id="krssi">--</div><div>Board</div><div id="kboard">--</div><div>Firmware</div><div id="kver">--</div><div>Watchdog</div><div id="kwd" title="Restarts the chips when they go silent, reconnects a pool that stops answering">--</div></div></div>
+</div>
+<a id="axm" href="https://github.com/IsSasoriDev/AxeMobile" target="_blank" rel="noopener" title="AxeMobile on GitHub">
+ <i class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></i>
+ <div><b>AxeMobile</b><span>Watch and manage all your miners from one app. Open source.</span></div>
+ <button class="x" type="button" aria-label="Hide" title="Hide">&times;</button>
+</a>
+</section>
+
+<!-- ============================== SWARM -->
+<section id="swarm">
+<div class="grid g4 mb">
+ <div class="card"><h3>Miners online</h3><div class="big" id="swon">--</div><div class="sub" id="swonsub"></div></div>
+ <div class="card"><h3>Total hashrate</h3><div class="big" id="swhr">--</div><div class="sub">all online miners</div></div>
+ <div class="card"><h3>Total power</h3><div class="big" id="swpw">--</div><div class="sub" id="swjth"></div></div>
+ <div class="card"><h3>Best difficulty</h3><div class="big" id="swbest">--</div><div class="sub" id="swbestby"></div></div>
+</div>
+<div class="card mb"><h3>Miners <span class="tag" id="swscan">updates every 15 s</span></h3>
+ <div style="overflow-x:auto"><table class="tbl" id="swt"></table></div>
+ <div class="btns" style="margin-top:14px"><input id="swip" placeholder="192.168.1.20" inputmode="decimal" style="max-width:190px">
+  <button class="btn alt" onclick="swAdd()">Add miner</button><button class="btn" onclick="swScan()">Scan network</button></div>
+ <div class="btns" style="margin-top:8px"><span class="meta" style="margin-right:4px">Every AxeForge miner in the list:</span><button class="btn alt sm" onclick="swAct('quiet_on')">Quiet hours on</button><button class="btn alt sm" onclick="swAct('quiet_off')">Quiet hours off</button><button class="btn alt sm" onclick="swAct('update')">Update</button><button class="btn alt sm" onclick="swRestart()">Restart</button></div>
+ <p class="note" id="swres" style="display:none"></p>
+ <p class="note">Works with AxeForge, AxeOS (Bitaxe) and NerdQAxe stock firmware. This miner polls the others itself, so their pages never have to be opened from here. Scanning checks every address in this miner's /24 network.</p></div>
+</section>
+
+<!-- ============================== POOLS -->
+<section id="pools">
+<div class="info"><b>About "one pool per ASIC":</b> all the chips share one serial chain and every job
+is broadcast to all of them (chips split the nonce range, the job packet carries no chip address). So pools can't be pinned to
+individual chips. Instead AxeForge splits the <i>miner's work</i> between pools by percentage — 4 pools at 25% each is the same
+hashrate as one chip per pool — or uses them as failover.</div>
+<div class="card mb"><h3>Mode</h3>
+ <div class="seg" id="pmodeseg"><button data-m="split" class="on">Split by %</button><button data-m="failover">Failover</button></div>
+ <p class="note" id="pmodenote"></p>
+ <div class="switch" id="pautorow" style="display:none"><div><b>Pick the fastest pool</b><span>Instead of the first in the list, mine on the connected pool that hears about new blocks first (less stale work). It needs 3 blocks seen on each, and moves at most once an hour, only for a 300 ms gain. Use it with pools that all pay you, like one pool's regional servers.</span></div><input class="tg" type="checkbox" id="pauto" onchange="act('/api/settings',JSON.stringify({poolauto:this.checked}))"></div>
+ <p class="note" id="pautonote"></p></div>
+<div id="pooleds"></div>
+<div class="switch" id="cwrow" style="display:none"><div><b>A worker for each chip</b><span>Each chip submits under its own worker, like address.chip1, so the pool lists them separately. They all still mine the same job and pay the same address. Stratum V1 and TLS only. A pool that refuses a chip's worker gets that chip's shares under your normal one.</span></div><input class="tg" type="checkbox" id="chipworkers" onchange="act('/api/settings',JSON.stringify({chipworkers:this.checked}))"></div>
+<div class="btns"><button class="btn" onclick="savePools()">Save &amp; reconnect</button><span class="meta">No reboot needed. Weights are normalized across enabled pools.</span></div>
+<form data-f><div class="card" style="margin-top:16px"><h3>Mining chain and solo payout check</h3>
+<label style="margin-top:0">Coin for the connected mining pool</label>
+<select name="chain"><option value="0">Bitcoin (BTC)</option><option value="1">Bitcoin Cash (BCH)</option></select>
+<p class="note">This sets the reward label only; it does not change pools or the independent block-feed URL. BCH CashAddr recognition for solo payouts is not implemented.</p>
+<label style="margin-top:0">When a pool's coinbase doesn't pay the address in its username</label>
+<select name="paymode"><option value="0">Warn only (keep mining)</option><option value="1">Don't send that pool any work</option></select>
+<label title="A pool whose block template keeps more than this share of the reward for itself counts as not paying you. 100 turns the check off.">Highest pool fee you accept (%)</label><input name="payfee" type="number" min="0" max="100" step="1">
+<p class="note">Only for usernames that are a Bitcoin address (solo mining). With "don't send work", a pool whose block template would pay you less than 100% minus this fee gets no jobs until its next template does; the other pools carry on. 100 means any fee is fine and only a template that doesn't pay you at all is skipped.</p></div>
+<div class="btns"><button class="btn">Save payout check</button></div></form>
+<div class="card" style="margin-top:14px"><h3>Best shares <span class="tag" id="scorecount">--</span></h3>
+  <div style="overflow-x:auto"><table class="tbl" id="scores"></table></div>
+  <div class="btns" style="margin-top:10px"><button class="btn alt sm" onclick="resetScores()">Clear list</button><span class="meta">The ten highest-difficulty shares this miner has found, kept across reboots.</span></div></div>
+</section>
+
+<!-- ============================== TUNING -->
+<section id="tuning"><form data-f><div class="card"><h3>Mode</h3>
+<div class="switch"><div><b>Auto-tune</b><span>Climbs the clock, adds voltage on errors, stops at thermal/power/error walls, then trims voltage back down.</span></div><input class="tg" type="checkbox" name="atune"></div>
+<div class="row" style="margin-top:12px"><div><label title="Most hashrate climbs until a thermal, power or error wall. Under a power limit it stops at your watts. Best efficiency holds the voltage and climbs only while joules per terahash keep falling.">Tuning goal</label><select name="tgoal" id="tgoal" onchange="goalUi()"><option value="0">Most hashrate</option><option value="1">Most hashrate under a power limit</option><option value="2">Best efficiency (J/TH)</option></select></div>
+<div id="pcaprow"><label title="Measured at the 12 V input. The tuner stops climbing before the miner draws more than this. Always below the board&#x27;s compiled-in limit.">Power limit (W, input)</label><input name="pcap" type="number" min="0" max="2000" step="1" placeholder="board limit"></div></div>
+<p class="note" id="goalnote"></p>
+<div class="switch" id="chiprow"><div><b>Per-chip optimization</b><span>One switch for both modes. Auto-tune optimizes individual ASICs after the chain locks; manual mode optimizes around your validated manual point. Each mode keeps its own saved chip profile. Efficiency mode disables per-chip increases.</span></div><input class="tg" type="checkbox" name="chiptune"></div>
+<p class="note">Changing the goal, the limit or per-chip clocks starts a new search.</p></div>
+<div class="card"><h3>Electricity price <span class="tag" id="pricest">off</span></h3>
+<div class="switch" style="padding-top:0"><div><b>Stop mining when power is expensive</b><span>The chips are switched off while the price is above your limit and start again once it drops (at most one change every 10 minutes). If the price can't be read, the miner keeps mining.</span></div><input class="tg" type="checkbox" name="priceon"></div>
+<div class="row" style="margin-top:12px"><div><label title="Energy-Charts gives the day-ahead price for a European bidding zone. Your own URL can be any JSON with a number in it.">Price source</label><select name="pricesrc" id="pricesrc" onchange="priceUi()"><option value="0">Energy-Charts day-ahead (Europe)</option><option value="1">My own URL (JSON)</option></select></div>
+<div id="pzrow"><label title="The Energy-Charts zone code for your market, such as DE-LU or NL.">Bidding zone</label><input name="pricezone" list="zones" placeholder="DE-LU"><datalist id="zones"><option>AT</option><option>BE</option><option>BG</option><option>CH</option><option>CZ</option><option>DE-LU</option><option>DK1</option><option>DK2</option><option>EE</option><option>ES</option><option>FI</option><option>FR</option><option>GR</option><option>HR</option><option>HU</option><option>IT-North</option><option>LT</option><option>LV</option><option>NL</option><option>NO1</option><option>NO2</option><option>PL</option><option>PT</option><option>RO</option><option>RS</option><option>SE3</option><option>SE4</option><option>SI</option><option>SK</option></datalist></div>
+<div><label title="Mining pauses while the electricity price is above this and resumes below it, at most one change every 10 minutes. If the price can&#x27;t be read, mining continues.">Stop above <span id="punit">ct/kWh</span></label><input name="pricemax" type="number" step="0.01"></div></div>
+<div class="row" id="purlrow"><div><label>URL</label><input name="priceurl" placeholder="https://example.com/price.json"></div><div><label title="Where the price sits in the JSON, as dotted keys and indexes, for example data.0.price.">Path to the number</label><input name="pricepath" placeholder="e.g. data.price or 0.value"></div></div>
+<p class="note" id="pnote"></p><div class="pbars" id="pbars"></div><p class="note" id="pinfo"></p>
+<div class="row" style="margin-top:12px"><div><label title="What you pay per kWh, for the power bill card. Leave 0 to use the market price from the price source above.">Your electricity price (per kWh)</label><input name="eprice" type="number" min="0" step="0.001" placeholder="0 = market price above"></div>
+<div><label title="The symbol shown next to costs on the dashboard.">Currency</label><input name="currency" maxlength="4" placeholder="€"></div></div>
+<p class="note">For the power bill card on the dashboard. With no price of your own, the Energy-Charts market price above is used while the price mode is on (wholesale, without taxes and fees).</p>
+<div class="switch"><div><b>Use two-point AC wall-meter calibration</b><span>Optional. Enter two simultaneous readings from AxeForge input watts and your physical wall meter. Used for estimated AC electricity consumption, costs and optional solar budgeting, never for hardware safety or the input power cap.</span></div><input class="tg" type="checkbox" name="wallcal"></div>
+<div class="row"><div><label>Low-load board input (W)</label><input name="wcin1" type="number" min="0" max="5000" step="0.1"></div><div><label>Low-load AC wall meter (W)</label><input name="wcac1" type="number" min="0" max="5000" step="0.1"></div></div>
+<div class="row"><div><label>High-load board input (W)</label><input name="wcin2" type="number" min="0" max="5000" step="0.1"></div><div><label>High-load AC wall meter (W)</label><input name="wcac2" type="number" min="0" max="5000" step="0.1"></div></div>
+<p class="note">Requires two different input readings, at least 15 W apart, and measured wall consumption no lower than the input reading. Calibration is ignored if incomplete; past energy totals are not recalculated.</p></div>
+<p class="note" id="automationReviewNote" style="display:none">Automation is unavailable for this firmware profile.</p>
+<div class="card"><h3>Quiet hours <span class="tag" id="quietst">off</span></h3>
+<div class="switch" style="padding-top:0"><div><b>Run quieter at night</b><span>During quiet hours, the tuner reduces clocks conservatively and dims the screen. Cooling stays under normal thermal control. Normal operation returns through staged validation.</span></div><input class="tg" type="checkbox" name="quieton"></div>
+<div class="row" style="margin-top:12px"><div><label>From</label><select name="quietfrom"><option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option></select></div><div><label>Until</label><select name="quietto"><option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option></select></div></div>
+<div class="row"><div><label title="Requested ceiling as a percentage of normal; the Gamma tuner may hold a lower clock and will not increase clocks during reduction.">Clock (% of normal) <span class="rv" id="qcv"></span></label><input type="range" name="quietclk" min="50" max="100" step="5" oninput="qcv.textContent=this.value"></div>
+<div><label title="Gamma cooling is always controlled by normal thermal safeguards; this cap is not active.">Fan cap (unavailable on Gamma) (%) <span class="rv" id="qfv"></span></label><input type="range" name="quietfan" disabled min="20" max="100" step="5" oninput="qfv.textContent=this.value"></div></div>
+<div class="row"><div><label title="The screen on the miner during quiet hours. 0 switches it off; a button press still lights it.">Screen at most (%) <span class="rv" id="qsv"></span></label><input type="range" name="quietscr" min="0" max="100" step="5" oninput="qsv.textContent=this.value"></div><div></div></div>
+<p class="note">Uses the time zone of the city under Clock &amp; weather (UTC without one). Nothing changes until the clock is set.</p></div>
+<div class="card"><h3>Solar surplus <span class="tag" id="solarst">off</span></h3>
+<div class="switch" style="padding-top:0"><div><b>Mine on spare solar power</b><span>Reads what your house sends to the grid, in watts, from any URL that returns JSON (Home Assistant, a Shelly EM, your inverter). With enough to spare the miner runs normally; with less it runs slower or stops, as set below. Requires valid two-point AC calibration; missing or stale meter readings pause hashing. Reduced clocks are a ceiling, not a guaranteed wattage target.</span></div><input class="tg" type="checkbox" name="solaron"></div>
+<div class="row" style="margin-top:12px"><div><label>URL</label><input name="solarurl" placeholder="http://192.168.1.50/status"></div><div><label title="Where the watts sit in the JSON, as dotted keys and indexes, for example emeters.0.power.">Path to the number</label><input name="solarpath" placeholder="e.g. emeters.0.power"></div></div>
+<div class="switch"><div><b>The meter counts import as positive</b><span>Switch this on if the number goes up when the house draws from the grid (most energy meters). Off: positive means sending to the grid.</span></div><input class="tg" type="checkbox" name="solarinv"></div>
+<div class="row"><div><label title="Surplus (including what the miner draws now) needed for full power. 0 uses calibrated AC power at the board limit.">Full power from (W)</label><input name="solarfull" type="number" min="0" max="20000" placeholder="0 = calibrated board limit"></div>
+<div><label title="What the miner does with less surplus. 0 switches the chips off.">With less: clock (% of normal) <span class="rv" id="slv"></span></label><input type="range" name="solarlow" min="0" max="100" step="5" oninput="slv.textContent=this.value==0?'off':this.value"></div></div>
+<p class="note" id="solarinfo">Read every 30 seconds; it switches at most once every 5 minutes.</p></div>
+<div class="card"><h3>Heater mode <span class="tag" id="heatst">off</span></h3>
+<div class="switch" style="padding-top:0"><div><b>Heat when it's cold, save when it's warm</b><span>For a miner that heats a room. Uses the outdoor temperature from the weather: full power at or below the cold point, the reduced clock at or above the warm point, and a smooth step in between.</span></div><input class="tg" type="checkbox" name="heateron"></div>
+<div class="row" style="margin-top:12px"><div><label>Full power at or below (°C)</label><input name="heatcold" type="number" min="-40" max="40"></div><div><label>Reduced at or above (°C)</label><input name="heatwarm" type="number" min="-40" max="45"></div></div>
+<div><label>Reduced clock (% of normal) <span class="rv" id="hev"></span></label><input type="range" name="heateco" min="30" max="100" step="5" oninput="hev.textContent=this.value"></div>
+<p class="note">Needs a city under Clock &amp; weather. Without weather for 3 hours normal staged tuning resumes.</p></div>
+<div class="card"><h3>Manual point / tuner start</h3><div class="row">
+<div><label title="The chip clock the tuner starts from, or runs at with auto-tune off. Higher needs more voltage and makes more heat; the hard limit is the board&#x27;s stock point, or its envelope with Overclock on. 1 MHz steps.">Frequency (MHz)</label><div style="display:flex;gap:8px;align-items:center"><input type="range" name="freq" min="100" max="750" step="1" style="flex:1" oninput="fnum.value=this.value"><input type="number" id="fnum" min="100" max="750" step="1" style="width:84px" oninput="this.form.freq.value=this.value"></div></div>
+<div><label title="The chip core voltage. Each clock needs enough of it or the chips make errors; more than needed is heat. 5 mV steps.">Core voltage (mV)</label><div style="display:flex;gap:8px;align-items:center"><input type="range" name="mv" min="700" max="1500" step="5" style="flex:1" oninput="mvnum.value=this.value"><input type="number" id="mvnum" min="700" max="1500" step="5" style="width:84px" oninput="this.form.mv.value=this.value"></div></div></div>
+<p class="note">Used directly when auto-tune is off, and as the starting point when a new search begins.</p></div>
+<div class="card"><h3>Cooling</h3><div class="row">
+<div><label title="The fans aim to hold the hottest chip here. Lower is cooler and louder. The tuner&#x27;s ceiling is separate and compiled in.">Target chip temp (°C) <span class="rv" id="ftv"></span></label><input type="range" name="fantgt" min="40" max="70" oninput="ftv.textContent=this.value"></div>
+<div><label title="The fans never go below this. Slim fans may need 40% or more to start; a fan that stops at the floor is given a kick and the floor is raised for the session.">Minimum fan speed (%) <span class="rv" id="fmv"></span></label><input type="range" name="fanmin" min="10" max="100" oninput="fmv.textContent=this.value"></div></div>
+<div class="row" style="margin-top:6px">
+<div><label title="Auto follows the chip temperature target; Manual holds the duty below. Lost sensors and the last degrees before a ceiling still force 100%.">Fan 1 · ASIC header</label><div class="fanst" id="fan1st">--</div><select name="fmode0"><option value="0">Auto (follows chip temp)</option><option value="1">Manual</option></select>
+<label title="Fixed duty for this header while its mode is Manual.">Manual speed <span class="rv" id="fm0v"></span></label><input type="range" name="fman0" min="20" max="100" oninput="fm0v.textContent=this.value+'%'"></div>
+<div><label title="Auto follows the regulator temperature; Manual holds the duty below. Lost sensors and the last degrees before a ceiling still force 100%.">Fan 2 · VR header</label><div class="fanst" id="fan2st">--</div><select name="fmode1"><option value="0">Auto (follows chip and VR temp)</option><option value="1">Manual</option></select>
+<label title="Fixed duty for this header while its mode is Manual.">Manual speed <span class="rv" id="fm1v"></span></label><input type="range" name="fman1" min="20" max="100" oninput="fm1v.textContent=this.value+'%'"></div></div>
+<p class="note">A header counts as connected once its fan has been seen spinning. Manual fans still go to 100% if a sensor is lost or the chips get within 3 °C of the ceiling.</p></div>
+<div class="card"><h3>Advanced chip timing</h3><div class="row">
+<div><label title="How often the chips get fresh work. 0 is the board&#x27;s default. A new block always sends work at once, so this only matters between blocks; longer means fewer serial bursts, shorter gains nothing.">Job interval (ms)</label><input name="jobms" type="number" min="0" max="5000" step="10" id="jobms"></div>
+<div id="vrrow"><label title="BM1370 only: how fast a chip steps through the block version bits, its second nonce space. 0 is stock, about 25 kHz; the NerdQX uses 35 kHz for its high clocks. Written to the chips at once.">Version-rolling speed (Hz)</label><input name="vrhz" type="number" min="0" max="100000" step="500" placeholder="board default"></div></div>
+<p class="note">0 keeps the board's default. A longer job interval means fewer jobs and slightly more stale work; shorter means more UART traffic. Version-rolling speed exists on BM1370 boards only and is written to the chips right away.</p></div>
+<div class="card"><h3>Active Hardware Limits</h3><div class="lim" id="lims"></div>
+<details class="oc-details" style="margin-top:14px"><summary>Overclock controls <span class="tag" id="ocst">--</span></summary>
+<p class="note" id="ocnote"></p>
+<div class="btns"><button type="button" class="btn alt" id="ocbtn" onclick="ocToggle()">--</button><button type="button" class="btn alt" id="stockasicbtn" onclick="restoreStockAsics()">Restore Stock ASIC Settings</button></div>
+<p class="note">Sets the active ASIC frequency and voltage to factory values without deleting saved tuning profiles or stored per-chip offsets. Auto-tuning and per-chip tuning are disabled for this stock run. The miner restarts. Pool, network, wall calibration and power-limit settings remain unchanged.</p></details></div>
+<div class="card"><h3>Tuning result <span class="tag" id="trst">--</span></h3>
+<p class="note" id="trnote" style="margin-top:0"></p>
+<div class="kv" id="trvalues"></div>
+<div class="sub" id="trchip" style="margin-top:12px"></div></div>
+<div class="card"><h3>Measured headroom <span class="tag" id="hrst">--</span></h3>
+<p class="note" style="margin-top:0" id="hrnote"></p>
+<pre class="toml" id="hrtoml" style="display:none"></pre>
+<div class="btns" id="hrbtns" style="display:none"><button type="button" class="btn alt" onclick="hrCopy()">Copy</button><a class="btn alt" id="hrissue" target="_blank" rel="noopener">Report it on GitHub</a></div></div>
+<div class="btns"><button class="btn">Save tuning</button><button type="button" class="btn alt" onclick="act('/api/retune')">Restart auto-tune search</button></div></form></section>
+
+<!-- ============================== DISPLAY -->
+<section id="display">
+<div class="grid g2 mb">
+ <div class="card"><h3><span class="lcd">Live screen</span><span class="oled">Screen</span> <span class="tag lcd" id="scrkind">--</span></h3>
+  <div class="screen lcd"><img id="scr" alt="screen"></div>
+  <p class="note oled" style="margin-top:0">This board has a 128 × 32 OLED, which can't be captured to show here. Prev and Next still change its page, and the settings below are the ones it uses.</p>
+  <div class="btns" style="margin-top:10px"><button class="btn alt sm" onclick="pageGo(-1)">◀ Prev</button><button class="btn alt sm" onclick="pageGo(1)">Next ▶</button>
+  <label class="lcd" style="margin:0 0 0 6px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="scrlive" checked style="width:auto"> live</label></div>
+  <p class="note lcd">This is the real LCD, captured from the miner every 2 s.</p></div>
+ <div class="card lcd"><h3>Pages &amp; order</h3><ul class="plist" id="plist"></ul>
+  <div class="btns"><button class="btn" onclick="savePages()">Save pages</button><span class="meta">Use the arrows to reorder. System stays on (it has the setup QR).</span></div></div>
+</div>
+<div class="card mb lcd"><h3>Layout editor <span class="seg" id="edseg"><button data-p="0" class="on">Custom 1</button><button data-p="1">Custom 2</button></span></h3>
+ <p class="note" id="edsmall" style="display:none;margin-top:0">Custom pages need the 3.5" screen. On the T-Display-S3 they're skipped, but layouts you save here are kept for later.</p>
+ <div class="ed-wrap"><div><div class="canvas" id="canvas"></div>
+  <p class="note">Drag to move, drag the corner to resize, click to select. 12 × 8 grid, same as the 480 × 272 page area. Fonts scale with widget size on the device.</p></div>
+  <div><label style="margin-top:0">Add widget</label><div class="pal" id="pal"></div>
+   <div id="props" style="margin-top:12px"></div></div></div>
+ <div class="btns"><button class="btn" onclick="saveLayout()">Save &amp; show on screen</button><button class="btn alt" onclick="clearLayout()">Clear page</button></div></div>
+<form data-f><div class="card"><h3>Screen settings</h3>
+<div class="lcd"><label style="margin-top:0" title="Which panel the miner has. The miner reboots to switch. If the screen goes blank afterwards, hold the bottom button at power-on to flip back.">Screen fitted</label><select name="disptype"><option value="0">3.5" 480 × 320 (ST7796 / ILI9488)</option><option value="1">LilyGo T-Display-S3 1.9" 320 × 170 (stock NerdQaxe++ screen)</option></select>
+<p class="note">Changing the screen reboots the miner. If the screen stays blank after switching, hold the bottom button while powering on to flip back.</p></div>
+<label title="Gauges draw each value on a half arc with the firmware's limits as tick marks. Bars is the compact row with a thin bar under the number.">Dashboard tiles</label><select name="tiles"><option value="0">Bars, compact</option><option value="1">Gauges, with the limits as ticks</option></select>
+<label title="Forge is dark, Paper is for daylight and e-ink-like screens, Ember is dark with Bitcoin orange, DTV is the DTV Electronics look from AxeMobile, on AMOLED black with a live black hole. Applies to the miner&#x27;s screen and this page.">Theme (screen and web)</label><select name="theme"><option value="0">Forge: dark neon</option><option value="1">Paper: minimal, e-ink style</option><option value="2">Ember: dark, Bitcoin orange</option><option value="3">DTV: First Supporter</option></select>
+<label title="Backlight level. Applies at once.">Brightness <span class="rv" id="bv"></span></label><input type="range" name="bright" min="5" max="100" oninput="bv.textContent=this.value+'%'">
+<div class="lcd"><label title="Backlight off after this many idle minutes. A button wakes it; faults, overheating and a found block wake it too.">Screen off after</label><select name="scroff"><option value="0">Never</option><option value="1">1 minute idle</option><option value="5">5 minutes idle</option><option value="15">15 minutes idle</option><option value="30">30 minutes idle</option><option value="60">1 hour idle</option></select></div>
+<div class="row"><div class="lcd"><label title="The screen page shown after boot.">Start page</label><select name="defpage" id="defpage"></select></div>
+<div><label title="Cycle the screen pages every this many seconds. 0 stays on one page.">Auto-rotate pages</label><select name="rotate"><option value="0">Off</option><option value="10">Every 10 s</option><option value="20">Every 20 s</option><option value="30">Every 30 s</option><option value="60">Every minute</option></select></div></div>
+<div class="switch" style="margin-top:8px"><div><b>Rotate 180°</b><span>Flip the screen if the miner is mounted upside down.</span></div><input class="tg" type="checkbox" name="rot180"></div>
+<p class="note lcd">Buttons on the miner: short press = next/previous page, hold top = backlight, hold bottom = restart auto-tune.</p>
+<p class="note oled">The button on the miner: short press = next page, hold = screen off or on.</p></div>
+<div class="btns"><button class="btn">Save screen settings</button></div></form>
+</section>
+
+<!-- ============================== CLOCK & DATA -->
+<section id="clock"><form data-f><div class="card"><h3>Clock &amp; weather</h3>
+<label title="Used for the weather and the time zone. Any city name Open-Meteo knows.">City</label><input name="city" placeholder="e.g. Bucharest">
+<div class="switch" style="margin-top:8px"><div><b>24-hour clock</b><span>Time from NTP; time zone detected from the city.</span></div><input class="tg" type="checkbox" name="h24"></div>
+<div class="switch"><div><b>Fahrenheit</b><span>Use °F and mph instead of °C and km/h.</span></div><input class="tg" type="checkbox" name="fahr"></div>
+<p class="note">Weather by Open-Meteo, refreshed every 15 minutes. Only the city name and its coordinates are sent.</p></div>
+<div class="card"><h3>Mempool feed</h3>
+<div class="switch"><div><b>Show mined &amp; upcoming blocks</b><span>Recent blocks, projected next blocks and fees, every 60 s.</span></div><input class="tg" type="checkbox" name="mempool"></div>
+<label title="A mempool.space-compatible API, for a self-hosted instance. Leave empty for mempool.space.">API base URL</label><input name="mpurl" placeholder="https://mempool.space">
+<p class="note">Use your own node's mempool instance here (e.g. http://umbrel.local:3006) to keep this private.</p></div>
+<div class="btns"><button class="btn">Save</button></div></form></section>
+
+<!-- ============================== NETWORK -->
+<section id="network"><form data-f><div class="card"><h3>Wi-Fi</h3>
+<label title="The Wi-Fi network to join. 2.4 GHz only; the miner joins the strongest radio carrying this name.">Network name (SSID)</label><input name="ssid" id="ssidin">
+<div class="btns" style="margin-top:8px"><button type="button" class="btn alt sm" onclick="scanWifi()">Scan for networks</button><span class="meta" id="wscan"></span></div>
+<div class="wl" id="wlist"></div>
+<label title="Left empty, the saved password is kept.">Password</label><input name="wpass" type="password" placeholder="leave empty to keep current">
+<label title="The name this miner gives your router and shows on other miners&#x27; Swarm pages. Letters, digits and hyphens.">Hostname</label><input name="hostname" id="hostin" maxlength="32" pattern="[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?" placeholder="automatic">
+<div class="kv" style="margin-top:16px"><div>IP address</div><div id="nip">--</div><div>Signal</div><div id="nrssi">--</div><div title="802.11w: the router and the miner protect their disconnect frames with the Wi-Fi key, so nobody in radio range can knock the miner off Wi-Fi with forged ones. The miner always uses it when the router offers it; turn it on in the router as PMF, MFP or 802.11w, set to capable or optional. Not required: that shuts out older devices that can&#x27;t do it.">Protected frames</div><div id="npmf">--</div></div>
+<p class="note">The name this miner gives your router, and the one other miners' Swarm pages show. Leave it empty to keep the name the stock firmware used, or axeforge-XXXX.</p>
+<p class="note">Changing Wi-Fi or the hostname reboots the miner. If it can't connect for 5 minutes, it opens the AxeForge-XXXX setup network, with the password shown on the miner's screen.</p></div>
+<div class="card"><h3>Other connections</h3>
+<div class="kv" id="ethrow"><div>Ethernet</div><div id="neth">--</div></div>
+<p class="note" id="ethnote">A W5500 Ethernet adapter on the NerdQAxe header was found at boot. With a cable plugged in, the miner gets an address over the wire as well, and the setup Wi-Fi stays closed.</p>
+<div class="switch" id="ethonlyrow"><div><b>Ethernet only</b><span>Wi-Fi switches off while the cable is in, and back on as the spare if the cable is pulled. Stops a mesh network moving the miner between radios, which drops its connections for a moment.</span></div><input class="tg" type="checkbox" name="ethonly"></div>
+<div class="switch"><div><b>Bluetooth setup</b><span>While the setup network is open, the miner can also be set up with the free "ESP BLE Provisioning" app (it shows up as PROV_AXEFORGE_XXXX). Bluetooth turns off once Wi-Fi works.</span></div><input class="tg" type="checkbox" name="blesetup"></div>
+<div class="switch" id="baprow"><div><b>Accessory port</b><span>Lets add-ons made for AxeOS (displays, controllers) read and set the miner over the Bitaxe accessory header. Changing it reboots.</span></div><input class="tg" type="checkbox" name="bap"></div></div>
+<div class="btns"><button class="btn">Save Wi-Fi</button></div></form></section>
+
+<!-- ============================== SYSTEM -->
+<section id="system">
+<div class="card mb" id="faultresetcard" style="display:none;border-color:var(--orange)">
+  <h3>Safety &amp; Fault Recovery</h3>
+  <p class="note" id="faultresetreason">ASIC power is locked.</p>
+  <p class="note">Disconnect power and inspect the hardware, wiring, PSU, connectors, fans and pump if fitted. Correct the cause before resetting. Do not repeatedly reset an unexplained fault. Reset disables OC and per-chip tuning, discards old tuning profiles, and restarts at factory clock/voltage with the existing protections.</p>
+  <div class="btns"><button type="button" class="btn alt" id="faultresetbtn" onclick="resetSafetyFault()">Acknowledge fault &amp; restart at factory settings</button></div>
+</div>
+<div class="card mb" id="hwconfirmcard" style="display:none;border-color:var(--orange)">
+  <h3>Hardware identity and cooling confirmation</h3>
+  <p class="note" id="hwintro">Checking hardware approval status. Regulator identification cannot detect the physically installed cooling system.</p>  <div class="card" id="hw-wifi-first" style="margin-top:12px">
+    <h4>Step 1 — Connect to Wi-Fi before identifying your hardware</h4>
+    <p class="note">If you are using the AxeForge setup network, first open <b>Network</b>, select your 2.4 GHz home Wi-Fi and save. The miner will reboot; reconnect to its new network address and return to <b>System → Hardware identity</b> before using the PCB reference photographs.</p>
+    <div class="btns"><button type="button" class="btn alt sm" onclick="tab('network')">Open Network / Wi-Fi setup</button></div>
+    <p class="note">The reference photographs are supplied by external websites. Even on Wi-Fi, browser internet access or the image host may be unavailable. If a photo does not appear, use the linked board documentation and inspect the printed PCB revision with power disconnected. Never guess a revision or bypass regulator and cooling verification.</p>
+  </div>
+  <div class="kv"><div>Compiled board</div><div id="hwboard">--</div><div>Detected regulator</div><div id="hwreg">--</div><div>ASICs expected</div><div id="hwasics">--</div><div>Approval status</div><div id="hwstatus">--</div><div>New tuning start</div><div id="hwstart">--</div></div>
+  <div id="hwfailed" class="note" style="display:none;border:1px solid var(--orange);padding:12px;margin-top:12px"><b>Automatic detection failed.</b> <span id="hwissue"></span> Mining will remain disabled. Inspect your PCB revision using the guide below, but do not force a regulator selection to bypass an electrical identification failure.</div>
+  <div class="card" style="margin-top:12px">
+    <h4>Step 2 — Identify the PCB revision and electrical profile</h4>
+    <p class="note"><b>PCB revision is not detected electronically.</b> The firmware verifies the board family, regulator and ASIC configuration. Different printed PCB revisions can share the same core power hardware. Read the physical PCB silkscreen with power disconnected; do not guess the revision from the detected regulator alone.</p>
+    <div class="kv" style="margin:12px 0"><div>Printed PCB revision</div><div>Not electronically detected — inspect board label</div><div>Detected electrical profile</div><div id="hwprofile">Waiting for hardware detection</div></div>
+    <p class="note" id="hwrefsummary" aria-live="polite">Checking the verified hardware profile to select relevant PCB references.</p>
+    <div id="hwref6" hidden>
+      <p class="note"><b>TPS53667 six-phase / 8 × BM1370:</b> documented Rev 3.1 and Rev 3.4 designs share this regulator and ASIC family. The photographs below are a Rev 3.1 example and a separate assembly of unverified printed revision. <b>They do not independently establish Rev 3.4.</b></p>
+      <div class="hw-ref-grid">
+        <div class="hw-ref-card">
+          <b>Rev 3.1 — photographed board</b>
+          <p class="note">Six-phase reference from Bitronics. Look for printed revision markings and component locations; do not infer the revision from the regulator alone.</p>
+          <div class="hw-offline" role="img" aria-label="Offline identification reminder"><span>TPS53667</span><strong>6 VRM phases · 8 × BM1370</strong><small>Offline identification aid — not an actual PCB photograph or a revision detector.</small></div>
+          <img class="hw-ref-photo" hidden loading="lazy" decoding="async" data-remote="https://bitronics.store/cdn/shop/files/Improvements3-copia.png?v=1764774417&amp;width=1684" alt="Bitronics NerdOctaxe Rev 3.1 board reference showing six-phase controller family" />
+          <p class="note">Photograph: <a href="https://bitronics.store/cdn/shop/files/Improvements3-copia.png?v=1764774417&amp;width=1684" target="_blank" rel="noopener noreferrer">open this exact photo</a> · <a href="https://bitronics.store/products/nerdoctaxe" target="_blank" rel="noopener noreferrer">source / credit (Bitronics)</a>.</p>
+        </div>
+        <div class="hw-ref-card">
+          <b>Six-phase assembled example — PCB revision unverified</b>
+          <p class="note">The assembled example may obscure the silkscreen. Do not label it Rev 3.4 based on its heatsinks or the retail listing.</p>
+          <div class="hw-offline" role="img" aria-label="Offline identification reminder"><span>TPS53667 family</span><strong>Assembly ≠ PCB revision</strong><small>Offline identification aid — not an actual PCB photograph or a revision detector.</small></div>
+          <img class="hw-ref-photo" hidden loading="lazy" decoding="async" data-remote="https://static.wixstatic.com/media/d89051_f03abcf5f3f547c18119f3debce8bb4b~mv2.png/v1/fill/w_459%2Ch_449%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/d89051_f03abcf5f3f547c18119f3debce8bb4b~mv2.png" alt="Assembled six-phase NerdOctaxe with some printed labels hidden by cooling" />
+          <p class="note">Photograph: <a href="https://static.wixstatic.com/media/d89051_f03abcf5f3f547c18119f3debce8bb4b~mv2.png/v1/fill/w_459%2Ch_449%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/d89051_f03abcf5f3f547c18119f3debce8bb4b~mv2.png" target="_blank" rel="noopener noreferrer">open this exact photo</a> · <a href="https://www.jabitaxe.com/product-page/nerdoctaxe-miner-rev-3-1" target="_blank" rel="noopener noreferrer">source / credit (Jabitaxe)</a>.</p>
+        </div>
+      </div>
+      <p class="note">Rev 3.4 documentation adds individual ASIC temperature-sensor circuitry. Inspect the fitted sensors and PCB silkscreen; do not infer sensor availability from the regulator. See the <a href="https://github.com/Patsch91/NerdOCTAXE-Gamma/tree/Rev-3.4" target="_blank" rel="noopener noreferrer">Rev 3.4 board files</a>.</p>
+    </div>
+    <div id="hwref4" hidden>
+      <p class="note"><b>TPS53647 four-phase / 8 × BM1370:</b> earlier 2.x / DoubleQ design family. These examples must not be treated as six-phase TPS53667 boards or given the six-phase tuning envelope.</p>
+      <div class="hw-ref-grid">
+        <div class="hw-ref-card">
+          <b>Rev 2.2 — photographed bare PCB</b>
+          <p class="note">A four-phase DoubleQ example with the revision printed on the board. Compare only when disconnected from power.</p>
+          <div class="hw-offline" role="img" aria-label="Offline identification reminder"><span>TPS53647</span><strong>4 VRM phases · 8 × BM1370</strong><small>Offline identification aid — not an actual PCB photograph or a revision detector.</small></div>
+          <img class="hw-ref-photo" hidden loading="lazy" decoding="async" data-remote="https://raw.githubusercontent.com/Patsch91/NerdOCTAXE-Gamma/LGA_Design-Rev-2.2/Images/20250406_103209.jpg" alt="NerdOctaxe DoubleQ Rev 2.2 bare PCB with four power stages" />
+          <p class="note">Photograph: <a href="https://raw.githubusercontent.com/Patsch91/NerdOCTAXE-Gamma/LGA_Design-Rev-2.2/Images/20250406_103209.jpg" target="_blank" rel="noopener noreferrer">open this exact photo</a> · <a href="https://github.com/Patsch91/NerdOCTAXE-Gamma/blob/LGA_Design-Rev-2.2/Images/20250406_103209.jpg" target="_blank" rel="noopener noreferrer">source / credit (Upstream photo page)</a>.</p>
+        </div>
+        <div class="hw-ref-card">
+          <b>Rev 2.2 — assembled example</b>
+          <p class="note">Heatsinks and fans may hide board markings. Use the bare PCB photograph and the actual PCB silkscreen for identification.</p>
+          <div class="hw-offline" role="img" aria-label="Offline identification reminder"><span>TPS53647 family</span><strong>Verify PCB label physically</strong><small>Offline identification aid — not an actual PCB photograph or a revision detector.</small></div>
+          <img class="hw-ref-photo" hidden loading="lazy" decoding="async" data-remote="https://raw.githubusercontent.com/Patsch91/NerdOCTAXE-Gamma/LGA_Design-Rev-2.2/Images/20250408_185311.jpg" alt="Assembled NerdOctaxe DoubleQ Rev 2.2 with fans and heatsinks" />
+          <p class="note">Photograph: <a href="https://raw.githubusercontent.com/Patsch91/NerdOCTAXE-Gamma/LGA_Design-Rev-2.2/Images/20250408_185311.jpg" target="_blank" rel="noopener noreferrer">open this exact photo</a> · <a href="https://github.com/Patsch91/NerdOCTAXE-Gamma/blob/LGA_Design-Rev-2.2/Images/20250408_185311.jpg" target="_blank" rel="noopener noreferrer">source / credit (Upstream photo page)</a>.</p>
+        </div>
+      </div>
+    </div>
+    <div id="hwrefunknown" hidden>
+      <p class="note"><b>No safe revision-specific photo match.</b> The measured regulator, board signature and ASIC configuration did not match a supported reference set. Review the physical PCB label and official manufacturer documentation with power disconnected; do not use pictures from another board family.</p>
+    </div>
+    <p class="note"><b>Reference photo policy:</b> online photographs are displayed from their original sources when available, with a self-contained identification reminder if offline. The firmware never guesses a PCB revision from a photo. Cooling, sensors, supply capacity and heatsinks require independent verification. No third-party photographs are bundled into the firmware.</p>
+    <p class="note" style="margin-top:12px"><b>Tuning policy:</b> a shared verified regulator/ASIC profile can provide the same conservative factory start. Extended limits and sensor-specific features still depend on verified cooling, PSU capacity, sensor availability and board behaviour; a matching controller alone does not authorize overclocking.</p>
+    <p class="note">Inspect only with power disconnected. Never remove heatsinks to find a part number or use a photograph to bypass failed PMBus/board-strap checks. Confirm physical fan or pump operation separately.</p>
+    <p class="note"><a href="https://github.com/Patsch91/NerdOCTAXE-Gamma/tree/Rev-3.4" target="_blank" rel="noopener noreferrer">Upstream Rev 3.4 PCB/schematics</a> · <a href="https://github.com/powerminingio/NerdOCTAXE-Gamma/tree/LGA_Design-Rev-2.2" target="_blank" rel="noopener noreferrer">Earlier Rev 2.2 design</a></p>
+  </div>
+  <label>Step 3 — Confirm physically installed cooling</label>
+  <select id="hwcool"><option value="">Select cooling after inspecting the miner</option><option value="air">Air-cooled (factory start; cooling-specific OC limits)</option><option value="liquid">Liquid-cooled (requires confirmed operating pump/flow)</option></select>
+  <label id="hwinspection" style="margin-top:12px"><input id="hwcheck" type="checkbox"> I physically inspected the board, PSU, fans/pump and selected the correct cooling type.</label>
+  <p class="note" id="hwlockednote" style="display:none"><b>Approval already saved.</b> The cooling selection is read-only and no new inspection checkbox or reboot is required. If the physical board or cooling has changed, stop mining and complete a new hardware safety review before using it.</p>
+  <p class="note">Air-cooled beta requires <b>two tachometer-equipped fans</b> checked before ASIC power-up. Air-cooled experimental tuning requires explicit OC acknowledgement and a suitable input power cap. New hardware commissioning resets active tuning to factory settings. Both four-phase and six-phase air profiles permit experimental OC within their detected limits; air hardware is not yet validated. In both cases normal temperature and power protections remain active. Connect to your Wi-Fi before confirming if using the setup network.</p>
+  <div class="btns" id="hwbuttonrow"><button type="button" class="btn" onclick="confirmHardware()" id="hwbtn">Step 4 — Confirm hardware and reboot</button></div>
+</div>
+<div class="card mb"><h3>Live logs <span class="btns" style="margin:0"><input id="logf" placeholder="filter…" style="width:160px;padding:6px 10px">
+ <button class="btn alt sm" id="logpause" onclick="logPaused=!logPaused;this.textContent=logPaused?'Resume':'Pause'">Pause</button>
+ <button class="btn alt sm" onclick="logLines=[];renderLog()">Clear</button></span></h3>
+ <div class="console" id="console"></div></div>
+<div class="card mb"><h3>History <span class="btns" style="margin:0"><button class="btn alt sm" type="button" onclick="clearInc()">Clear</button></span></h3>
+<p class="note" style="margin-top:0">Kept over restarts: how each boot came about (power cut, brownout, crash), faults and power cuts, watchdog restarts, pool drops and price pauses. The newest 24.</p>
+<div class="kv" id="inc"><div>--</div><div>loading</div></div></div>
+<div class="grid g2 mb">
+<div class="card"><h3>Power supply, 24 h <span class="tag" id="psuhd">--</span></h3><div id="psug" style="height:120px"></div>
+<p class="note">Input voltage under load, every 5 minutes: the line is the average, the shading reaches down to the lowest second. The dashed line is 90 %: dips under it go into the History.</p></div>
+<div class="card"><h3>Chip health <span class="tag" id="hlst">--</span> <span class="btns" style="margin:0"><button class="btn alt sm" type="button" onclick="healthReset()">Relearn</button></span></h3>
+<div class="kv" id="hlt"></div>
+<p class="note">Each chip's error rate, hour by hour. Its normal is learned over its first two days of mining; a chip that makes three times its usual errors over a day gets a notification.</p></div></div>
+<div class="grid g2">
+<div class="card"><h3>Device</h3><div class="kv">
+<div>Board</div><div id="sboard">--</div><div>Firmware</div><div id="sver">--</div><div>Chips</div><div id="schips">--</div><div>Input</div><div id="svin">--</div>
+<div>Power supply</div><div id="spsu">--</div><div>Core</div><div id="svout">--</div><div>VR fan</div><div id="sfan2">--</div><div>Free memory</div><div id="sheap">--</div><div>Uptime</div><div id="sup">--</div></div>
+<div class="btns" style="margin-top:14px"><button class="btn alt" onclick="act('/api/restart')">Reboot miner</button></div></div>
+<div class="card"><h3>Firmware update</h3>
+<div class="drop" id="drop">Drop <b>axeforge.bin</b> here or click to choose<input type="file" id="file" accept=".bin" hidden></div>
+<div class="prog" id="prog"><i></i></div>
+<p class="note">Use the app image (axeforge.bin), not the factory image. Mining keeps running during the upload.</p>
+<div class="switch"><div><b>Upstream update checks</b><span>MassMod does not install stock AxeForge releases automatically or from the release feed. Upload a verified MassMod firmware image instead.</span></div><input class="tg" type="checkbox" id="autoupd" disabled></div>
+<div class="btns" style="margin:4px 0 10px"><button class="btn alt sm" type="button" onclick="act('/api/update','check')">Check for updates</button><button class="btn sm" type="button" id="updnow2" style="display:none" onclick="updNow()">Update now</button><span class="note" id="updmsg" style="margin:0"></span></div>
+<div class="switch"><div><b>Roll back a bad update</b><span>If new firmware crashes at start-up twice, or is online but not mining 10 minutes after boot, the previous firmware starts again. It is kept once it has mined normally for 2 minutes.</span></div><input class="tg" type="checkbox" id="otaguard" onchange="act('/api/settings',JSON.stringify({otaguard:this.checked}))"></div>
+<div id="otabox" style="display:none"><p class="note">This firmware is still on probation.</p><div class="btns"><button class="btn alt sm" onclick="act('/api/ota/keep')">Keep this version</button></div></div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>Self-test <span class="tag" id="stres">not run</span></h3>
+<p class="note" style="margin-top:0">Checks sensors, regulator, chips and fans, then measures hashrate, errors and power for a minute. Mining keeps running.</p>
+<div class="st" id="stlist"></div>
+<div class="btns" style="margin-top:12px"><button class="btn alt" id="stbtn" onclick="runSelftest()">Run self-test</button></div></div>
+<div class="card"><h3>Notifications</h3>
+<label style="margin-top:0">Discord webhook URL</label><input id="ndiscord" placeholder="https://discord.com/api/webhooks/..." autocomplete="off">
+<div class="row"><div><label>Telegram bot token</label><input id="ntgtoken" placeholder="123456789:AA..." autocomplete="off"></div>
+<div><label>Telegram chat id</label><input id="ntgchat" placeholder="e.g. 123456789"></div></div>
+<div class="checks" id="nevents"></div>
+<div class="row" style="margin-top:8px"><div><label title="Once a day: average hashrate, shares, best share, energy and cost, the hottest chip and how many entries the History got. Switch it on with Daily report above.">Daily report at</label><select id="nrephour"><option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option></select></div><div></div></div>
+<p class="note">Saved tokens stay hidden; leave a field empty to keep it. Telegram: make a bot with @BotFather, send it a message, then use your chat id.</p>
+<div class="btns"><button class="btn" onclick="saveNotify()">Save</button><button class="btn alt" onclick="act('/api/notify')">Send test</button><button class="btn alt" onclick="clearNotify()">Remove all</button></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Home Assistant <span class="tag" id="mqttst">off</span></h3>
+<form data-f><div class="switch" style="padding-top:0"><div><b>Send to Home Assistant over MQTT</b><span>The miner appears in Home Assistant by itself (MQTT discovery): hashrate, power, temperatures, fan, shares, best share and status, plus switches for quiet hours and heater mode. Remote restart and direct tuning commands are unavailable.</span></div><input class="tg" type="checkbox" name="mqtton"></div>
+<div class="row" style="margin-top:12px"><div><label title="mqtt://host:1883, or mqtts://host:8883 for TLS">Broker</label><input name="mqtturi" placeholder="mqtt://192.168.1.10:1883" autocomplete="off"></div><div><label>Discovery prefix</label><input name="mqttpre" placeholder="homeassistant"></div></div>
+<div class="row"><div><label>User</label><input name="mqttuser" autocomplete="off"></div><div><label title="Left empty, the saved password is kept.">Password</label><input name="mqttpass" type="password" autocomplete="new-password"></div></div>
+<p class="note" id="mqttinfo">State is sent every 10 seconds.</p>
+<div class="btns"><button class="btn">Save</button></div></form></div>
+<div class="card" style="margin-top:16px"><h3>Backup</h3>
+<p class="note" style="margin-top:0">Saves pools, tuning, screen and every other setting to a file you can load back here or on another miner. Pool logins are in the file, so keep it private. Your Wi-Fi, hostname, Discord and Telegram details stay out of it, and overclocking stays locked after a restore.</p>
+<div class="btns"><button class="btn alt" onclick="backup()">Download settings</button><button class="btn alt" onclick="$('restfile').click()">Restore from file</button><input type="file" id="restfile" accept=".json" hidden onchange="restore(this)"></div></div>
+<div class="card" style="margin-top:16px"><h3>Two-factor login <span class="tag" id="otpst">--</span></h3><div id="otpbox"></div></div>
+</section>
+</main></div>
+<div id="toast"></div>
+<div id="login"><div class="card"><h3>Log in</h3><p class="note" style="margin-top:0">Two-factor login is on. Enter the 6-digit code from your authenticator app to make changes.</p>
+<input id="logincode" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code">
+<div class="btns" style="margin-top:12px"><button class="btn" id="loginok">Log in</button><button class="btn alt" id="loginno">Cancel</button></div><p class="note" id="loginerr"></p></div></div>
+<script>
+// every request carries the CSRF header and, with two-factor login on, the session;
+// a 401 asks for a code once and repeats the request
+let SESS='';try{SESS=localStorage.getItem('af-sess')||''}catch(e){}
+function setSess(t){SESS=t||'';try{t?localStorage.setItem('af-sess',t):localStorage.removeItem('af-sess')}catch(e){}}
+const rawFetch=window.fetch;
+const hdrs=o=>{const h=Object.assign({'X-AxeForge':'1'},o.headers||{});if(SESS)h['X-AxeForge-Session']=SESS;return Object.assign({},o,{headers:h})};
+window.fetch=async(u,o={})=>{let r=await rawFetch(u,hdrs(o));
+ if(r.status==401&&u!='/api/otp'&&await askLogin())r=await rawFetch(u,hdrs(o));return r};
+let loginWait=null;
+function askLogin(){if(loginWait)return loginWait;const m=$('login'),c=$('logincode');c.value='';$('loginerr').textContent='';m.classList.add('on');setTimeout(()=>c.focus(),50);
+ loginWait=new Promise(res=>{const done=v=>{m.classList.remove('on');loginWait=null;res(v)};
+  $('loginno').onclick=()=>done(false);
+  const go=async()=>{const r=await rawFetch('/api/otp',hdrs({method:'POST',body:JSON.stringify({action:'login',code:c.value.trim()})}));const j=await r.json().catch(()=>({}));
+   if(j.token){setSess(j.token);done(true)}else $('loginerr').textContent=j.error||'Login failed'};
+  $('loginok').onclick=go;c.onkeydown=e=>{if(e.key=='Enter')go()}});return loginWait}
+const $=id=>document.getElementById(id);
+const titles={dash:'Dashboard',swarm:'Swarm',pools:'Pools',tuning:'Tuning',display:'Display',clock:'Clock & data',network:'Network',system:'System'};
+let S={},cfg={},cur='dash',navv;
+// Find this miner: the screen (or the Bitair's LED) blinks for 30 s; a second click stops it
+let findLeft=0,findTimer=0;
+function findShow(n){findLeft=n;const b=$('findbtn');if(!b)return;b.textContent=n>0?'Blinking · '+n+' s':'Find';b.classList.toggle('on',n>0);
+ clearInterval(findTimer);if(n>0)findTimer=setInterval(()=>{if(--findLeft<=0){clearInterval(findTimer);findLeft=0}b.textContent=findLeft>0?'Blinking · '+findLeft+' s':'Find';b.classList.toggle('on',findLeft>0)},1000)}
+async function findMe(){const stop=findLeft>0;try{const r=await fetch('/api/identify',{method:'POST',body:stop?'0':''});if(!r.ok)throw 0;
+ findShow(stop?0:30);toast(stop?'Stopped blinking':'The screen is blinking for 30 s')}catch(e){toast('Could not reach the miner')}}
+// New release: the miner checks GitHub itself (every 6 h, status.update) and
+// installs on Update now, or by itself with auto-update on. If the miner couldn't
+// reach GitHub, the browser asks instead (cached for 6 h). The x hides the banner
+// until the release after that one.
+const verNum=v=>{const m=/^v?(\d+)\.(\d+)\.(\d+)/.exec(v||'');return m?[+m[1],+m[2],+m[3]]:null};
+const verNewer=(a,b)=>{for(let i=0;i<3;i++){if(a[i]!=b[i])return a[i]>b[i]}return false};
+function showUpd(html,tag,btns,force){const b=$('updban');let skip='';try{skip=localStorage.getItem('af-upd-skip')||''}catch(e){}
+ if(!force&&skip===tag){b.classList.remove('on');return}
+ $('updtxt').innerHTML=html;$('updlink').href=SRC+'/releases/tag/'+encodeURIComponent(tag);$('updnow').style.display=btns?'':'none';
+ b.dataset.tag=tag;b.classList.add('on')}
+let updChecked=false;
+async function checkUpdate(cur){if(updChecked||!verNum(cur))return;updChecked=true;
+ let r=null;try{r=JSON.parse(localStorage.getItem('af-upd')||'null')}catch(e){}
+ if(!r||Date.now()-r.t>6*3600e3){try{const j=await rawFetch('https://api.github.com/repos/IsSasoriDev/AxeForge/releases/latest',{headers:{Accept:'application/vnd.github+json'}}).then(x=>x.ok?x.json():null);
+  if(!j||!j.tag_name)return;r={t:Date.now(),tag:j.tag_name};try{localStorage.setItem('af-upd',JSON.stringify(r))}catch(e){}}catch(e){return}}
+ const nv=verNum(r.tag);if(nv&&verNewer(nv,verNum(cur)))showUpd(`<b>AxeForge ${esc(r.tag)} is out.</b> This miner runs v${esc(S.version)}.`,r.tag,false)}
+function updShow(S){const u=S.update||{};$('updmsg').textContent=u.msg||'';$('updnow2').style.display='none';
+ if(u.state=='downloading'){showUpd(`<b>Updating to ${esc(u.latest)}: ${u.pct|0}%.</b> The miner restarts by itself when it's installed; this page comes back after.`,u.latest,false,true);return}
+ if(u.latest){if(u.newer)showUpd(`<b>AxeForge ${esc(u.latest)} is out.</b> This miner runs v${esc(S.version)}.`+(u.state=='failed'?` <span style="color:var(--red)">${esc(u.msg)}</span>`:''),u.latest,false);
+  else $('updban').classList.remove('on');return}
+ checkUpdate(S.version)}
+async function updNow(){$('updnow').disabled=$('updnow2').disabled=true;await act('/api/update');setTimeout(()=>{$('updnow').disabled=$('updnow2').disabled=false},3000)}
+function updClose(){const b=$('updban');b.classList.remove('on');try{localStorage.setItem('af-upd-skip',b.dataset.tag||'')}catch(e){}}
+// DTV theme background: AxeMobile's black hole, ray-traced live in WebGL at reduced
+// resolution and ~30 fps, paused while the tab is hidden. One still frame with
+// reduced motion; nothing without WebGL (the page stays AMOLED black).
+const BH_FS=`precision highp float;
+uniform vec2 u_res;uniform float u_time;
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+  mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p*=2.03;a*=.5;}return s;}
+vec3 sky(vec3 d){vec3 col=vec3(0.);
+ col+=vec3(.28,.07,.38)*pow(fbm(d*2.2+vec3(0.,0.,u_time*.01)),3.)*1.1;
+ col+=vec3(.5,.2,.03)*pow(fbm(d*3.1+7.),4.)*.9;
+ for(int i=0;i<3;i++){float s=90.+float(i)*140.;vec3 p=d*s;vec3 id=floor(p);vec3 f=fract(p)-.5;float h=hash(id+float(i)*17.31);
+  if(h>.986){float tw=.65+.35*sin(u_time*(2.+h*4.)+h*80.);float b=smoothstep(.22,0.,length(f))*tw;
+   col+=mix(vec3(1.),vec3(1.,.62,.28),step(.994,h))*b*(1.6-float(i)*.4);}}
+ return col;}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*u_res)/u_res.y;float dist=17.;
+ float ang=.9+u_time*.05;float elev=.16+.05*sin(u_time*.2);
+ vec3 ro=vec3(sin(ang),elev,-cos(ang))*dist;vec3 ww=normalize(-ro);vec3 uu=normalize(cross(ww,vec3(0.,1.,0.)));vec3 vv=cross(uu,ww);
+ float roll=.18;vec2 q=mat2(cos(roll),-sin(roll),sin(roll),cos(roll))*uv;vec3 rd=normalize(q.x*uu+q.y*vv+1.5*ww);
+ vec3 p=ro;vec3 v=rd;vec3 hv=cross(p,v);float h2=dot(hv,hv);vec3 col=vec3(0.);float trans=1.;bool cap=false;float minr=1e9;
+ for(int i=0;i<170;i++){float r2=dot(p,p);float r=sqrt(r2);minr=min(minr,r);
+  if(r<1.){cap=true;break;}
+  if(r>30.)break;
+  float dt=.02+.07*r;v+=-1.5*h2*p/(r2*r2*r)*dt;vec3 pn=p+v*dt;
+  if(p.y*pn.y<0.){float k=p.y/(p.y-pn.y);vec3 c=mix(p,pn,k);float rc=length(c.xz);
+   if(rc>2.4&&rc<11.){float a=atan(c.z,c.x);float spin=a-u_time*1.6/pow(rc,1.5)*2.5;
+    float bands=fbm(vec3(rc*2.2,spin*3.,u_time*.15));float fine=noise(vec3(rc*14.,spin*18.,3.));
+    float edge=smoothstep(11.,6.,rc)*smoothstep(2.4,3.,rc);float temp=pow(3./rc,1.5);
+    vec3 vel=normalize(vec3(-c.z,0.,c.x));float dop=1.+.75*dot(vel,-normalize(v));
+    vec3 dc=mix(vec3(.55,.12,.02),vec3(1.,.45,.06),clamp(temp*1.2,0.,1.));dc=mix(dc,vec3(1.,.93,.82),clamp((temp-.75)*1.6,0.,1.));
+    float inten=edge*(.25+bands*1.1+fine*.25)*temp*1.8*dop*dop*dop;col+=trans*dc*inten;trans*=1.-clamp(inten*.55,0.,.92);
+    if(trans<.02)break;}}
+  p=pn;}
+ if(!cap)col+=trans*sky(normalize(v));
+ col+=vec3(1.,.7,.35)*exp(-pow((minr-1.5)*6.,2.))*(cap?0.:1.)*.9*trans;
+ col=1.-exp(-col*1.35);col=pow(col,vec3(.92));col*=1.-.35*dot(uv,uv);
+ gl_FragColor=vec4(col*.8,1.);}`;
+let BH=null;
+function dtvBH(on){const cv=$('bh');if(!cv)return;
+ if(!on){cv.classList.remove('on');if(BH)BH.run=false;return}
+ if(!BH){const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return;
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
+  const vs=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),fs=sh(gl.FRAGMENT_SHADER,BH_FS);if(!vs||!fs)return;
+  const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  BH={gl,ur:gl.getUniformLocation(pr,'u_res'),ut:gl.getUniformLocation(pr,'u_time'),run:false,last:0,t0:performance.now()};
+  addEventListener('visibilitychange',()=>{if(!document.hidden&&BH.run)requestAnimationFrame(bhFrame)})}
+ cv.classList.add('on');if(!BH.run){BH.run=true;requestAnimationFrame(bhFrame)}}
+function bhFrame(now){if(!BH||!BH.run||document.hidden)return;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(now-BH.last>=33||still){BH.last=now;const cv=$('bh'),k=Math.min(.6,Math.sqrt(360000/(innerWidth*innerHeight)));
+  const w=Math.max(1,Math.round(innerWidth*k)),h=Math.max(1,Math.round(innerHeight*k));
+  if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+  const g=BH.gl;g.viewport(0,0,w,h);g.uniform2f(BH.ur,w,h);g.uniform1f(BH.ut,(now-BH.t0)/1000);g.drawArrays(g.TRIANGLES,0,3)}
+ if(still){addEventListener('resize',()=>requestAnimationFrame(bhFrame),{once:true});return}
+ requestAnimationFrame(bhFrame)}
+dtvBH(document.documentElement.dataset.theme=='dtv');
+// AxeMobile corner card on the dashboard; the x hides it for this browser
+(()=>{const a=document.getElementById('axm');if(!a)return;try{if(localStorage.getItem('af-axm')==='0')a.classList.add('off')}catch(e){}
+a.querySelector('.x').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();a.classList.add('off');try{localStorage.setItem('af-axm','0')}catch(e){}})})();
+const SRC='https://github.com/IsSasoriDev/AxeForge';
+function tab(t){cur=t;document.querySelectorAll('nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==t));$('title').textContent=titles[t];history.replaceState(null,'','#'+t);
+ if(t=='display'){shot();drawCanvas()}if(t=='system'){pollLogs();pollSelftest();loadOtp();loadInc();loadPsu();loadHealth()}if(t=='swarm')loadSwarm();if(t=='pools')loadScores()}
+document.querySelectorAll('nav button[data-t]').forEach(b=>{b.onclick=()=>tab(b.dataset.t);b.title=titles[b.dataset.t]});
+function navRail(){const r=document.documentElement.dataset.nav!='rail';document.documentElement.dataset.nav=r?'rail':'';try{localStorage.setItem('af-nav',r?'rail':'')}catch(e){}$('navtog').title=r?'Expand menu':'Collapse menu'}
+if(document.documentElement.dataset.nav=='rail')$('navtog').title='Expand menu';
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3500)}
+async function loadInc(){try{const a=await(await fetch('/api/incidents')).json();const el=$('inc');
+ if(!a.length){el.innerHTML='<div>--</div><div>Nothing recorded yet</div>';return}
+ el.innerHTML=a.map(e=>`<div>${e.t?new Date(e.t*1000).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'boot + '+dur(e.up)}</div><div><span class="tag">${esc(e.kind)}</span> ${esc(e.text)}</div>`).join('')}catch(e){}}
+async function clearInc(){if(!confirm('Clear the history?'))return;await act('/api/incidents/clear');loadInc()}
+/* ---------------- solar, heater, MQTT, supply graph, chip health, swarm control */
+function solarLive(S){const s=S.solar,st=$('solarst');if(!s||!st)return;
+ st.textContent=!s.on?'off':s.state=='full'?'full power':s.state=='reduced'?'reduced':'paused';st.style.color=s.on&&s.state!='full'?'var(--cyan)':'';
+ $('solarinfo').textContent=!s.on?'Read every 30 seconds; it switches at most once every 5 minutes.':s.error?s.error:s.available!==undefined?`Surplus for the miner: ${s.available} W of the ${s.full} W it needs for full power (grid export ${s.export} W, read ${s.age} s ago).`:'Waiting for the first reading...';
+ const h=$('heatst'),t=S.throttle||{};if(h){const on=document.querySelector('[name=heateron]').checked;h.textContent=!on?'off':t.heater<100?t.heater+'% clock':'full power';h.style.color=on&&t.heater<100?'var(--cyan)':''}
+ const m=S.mqtt,ms=$('mqttst');if(m&&ms){ms.textContent=!m.on?'off':m.connected?'connected':'not connected';ms.style.color=m.on?(m.connected?'var(--green)':'var(--red)'):'';
+  $('mqttinfo').textContent=m.on&&m.error?m.error:m.on&&m.connected?'Topics under '+m.topic+'/. State every 10 seconds.':'State is sent every 10 seconds.'}
+ const pn=$('pautonote');if(pn)pn.textContent=S.poolAuto>=0?'Mining on pool '+(S.poolAuto+1)+', the fastest so far.':''}
+function spark(vals,w,h,lo,hi,col,fillLo){const n=vals.length;if(n<2)return'';const x=i=>(i/(n-1)*w).toFixed(1),y=v=>(h-(v-lo)/(hi-lo||1)*h).toFixed(1);
+ let d='',a='',up=false;vals.forEach((v,i)=>{if(v==null){up=false;return}d+=(up?'L':'M')+x(i)+' '+y(v);up=true});
+ if(fillLo){let top='',bot='';vals.forEach((v,i)=>{if(v!=null&&fillLo[i]!=null){top+=(top?'L':'M')+x(i)+' '+y(v);bot='L'+x(i)+' '+y(fillLo[i])+bot}});if(top)a=`<path d="${top}${bot}Z" fill="${col}" opacity=".18"/>`}
+ return a+`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`}
+async function loadPsu(){try{const p=await(await fetch('/api/psu')).json();const v=p.avg.filter(x=>x!=null),m=p.min.filter(x=>x!=null);
+ if(!v.length){$('psug').innerHTML='<p class="note">No readings under load yet (one point every 5 minutes).</p>';$('psuhd').textContent='--';return}
+ const nom=p.nominal||12,lo=Math.min(nom*.85,...m),hi=Math.max(nom*1.03,...v),W=600,H=120;
+ const ref=y=>(H-(y-lo)/(hi-lo)*H).toFixed(1);
+ $('psug').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:120px"><line x1="0" x2="${W}" y1="${ref(nom*.9)}" y2="${ref(nom*.9)}" stroke="var(--red)" stroke-dasharray="4 4" opacity=".6"/>${spark(p.avg,W,H,lo,hi,'var(--cyan)',p.min)}</svg>`;
+ const low=Math.min(...m);$('psuhd').textContent='lowest '+low.toFixed(2)+' V';$('psuhd').style.color=low<nom*.9?'var(--red)':''}catch(e){}}
+async function loadHealth(){try{const h=await(await fetch('/api/health')).json();
+ $('hlst').textContent=h.learning?`learning ${h.hours}/${h.learnHours} h`:h.drop?'hashrate low':'watching';$('hlst').style.color=h.drop?'var(--red)':'';
+ const f=v=>v==null?'--':v.toFixed(2)+'%';
+ $('hlt').innerHTML=h.chips.length?h.chips.map((c,i)=>{const bad=c.base!=null&&c.day!=null&&c.day>=1&&c.day>=c.base*3;
+  return `<div>Chip ${i+1}</div><div style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 120 22" preserveAspectRatio="none" style="width:120px;height:22px;flex:none">${spark(c.hours,120,22,0,Math.max(1,...c.hours.filter(x=>x!=null)),bad?'var(--red)':'var(--green)')}</svg><span${bad?' style="color:var(--red)"':''}>now ${f(c.now)} · day ${f(c.day)} · normal ${f(c.base)}</span></div>`}).join(''):'<div>--</div><div>no chips yet</div>'}catch(e){}}
+async function healthReset(){if(!confirm("Forget each chip's normal and learn it again?"))return;await act('/api/health/reset','{}');loadHealth()}
+async function swAct(a){await act('/api/swarm',JSON.stringify({action:a}));setTimeout(loadSwarm,6000)}
+function swRestart(){if(confirm('Restart every other AxeForge miner in the list?'))swAct('restart')}
+async function act(u,body){try{const r=await fetch(u,{method:'POST',body:body||''});const x=await r.text();toast(x);return x}catch(e){toast('Request failed')}}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hr=g=>g>=1000?[(g/1000).toFixed(2),'TH/s']:[g.toFixed(0),'GH/s'];
+const sfx=d=>{const u=['','k','M','G','T','P','E'];let i=0;while(d>=1000&&i<6){d/=1000;i++}return (i?d.toFixed(2):d.toFixed(0))+u[i]};
+const dur=s=>{const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return (d?d+'d ':'')+h+'h '+m+'m'};
+const pct=(v,m)=>Math.max(0,Math.min(100,100*v/m))+'%';
+const ago=t=>{const m=Math.max(0,(Date.now()/1000-t)/60|0);return m<60?m+' min ago':(m/60|0)+' h ago'};
+// mempool.space's fee scale (defaultMempoolFeeColors at feeLevels, mempool/mempool frontend), used by Ember
+const MPL=[0,1,2,3,4,5,6,8,10,12,15,20,30,40,50,60,70,80,90,100,125,150,175,200,250,300,350,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000],MPC='007d3d,557d00,5d7d01,637d02,6d7d04,757d05,7d7d06,867d08,8c7d09,957d0b,9b7d0c,a67d0e,aa7d0f,b27d10,bb7d11,bf7d12,bf7815,bf7319,be6c1e,be6820,bd6125,bd5c28,bc552d,bc4f30,bc4a34,bb4339,bb3d3c,bb373f,ba3243,b92b48,b9254b,b8214d,b71d4f,b61951,b41453,b30e55,b10857,b00259,ae005b'.split(',');
+const mpCol=f=>{let i=0;for(let k=0;k<MPL.length;k++)if(f>=MPL[k])i=k;return '#'+MPC[i]};
+const ember=()=>document.documentElement.dataset.theme=='ember';
+// Ember: orange says 'this is a tile', green/amber/red say 'is it OK'. Temperature and
+// power bars take a status colour against the miner's own limits; fan stays orange.
+// One temperature rule: amber where the fans are forced to 100% and the tuner stops
+// climbing (3 C under its ceiling), red at the ceiling, where a tuning step fails.
+const tempCol=(t,ceil)=>t>=ceil?'var(--red)':t>=ceil-3?'var(--orange)':'var(--green)';
+/* telemetry meters: a half arc with ticks at the lines the firmware acts on */
+const MR=70,MCX=90,MCY=86,MLEN=Math.PI*MR,mpt=(f,r=MR)=>{const a=Math.PI*(1-f);return [MCX+r*Math.cos(a),MCY-r*Math.sin(a)]};
+const ZC={ok:'var(--green)',warn:'var(--orange)',crit:'var(--red)',none:'var(--dim)'},ZW={ok:'ok',warn:'near ceiling',crit:'over',none:'no sensor'};
+function meterHtml(id,o){const ticks=o.ticks.map(t=>{const f=(t.v-o.min)/(o.max-o.min),[x1,y1]=mpt(f,MR-9),[x2,y2]=mpt(f,MR+9),[lx,ly]=mpt(f,MR+18);
+ return `<line class="tick${t.soft?' soft':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><title>${t.label}: ${t.v}${o.unit}</title></line>${t.short===''?'':`<text class="tl" x="${lx}" y="${ly+3}" text-anchor="middle">${t.short}</text>`}`}).join('');
+ return `<svg viewBox="0 -4 180 100" role="img"><title>${o.title}</title><path class="track" d="M ${MCX-MR} ${MCY} A ${MR} ${MR} 0 0 1 ${MCX+MR} ${MCY}"/><path class="fill" id="${id}-f" d="M ${MCX-MR} ${MCY} A ${MR} ${MR} 0 0 1 ${MCX+MR} ${MCY}" stroke-dasharray="${MLEN}" stroke-dashoffset="${MLEN}"/>${ticks}<text class="v" x="${MCX}" y="${MCY-10}" text-anchor="middle" id="${id}-v">--</text><text class="u" x="${MCX}" y="${MCY+7}" text-anchor="middle">${o.unit}</text></svg><div class="zone" id="${id}-z"><i></i><span></span></div>`}
+let meterSig='',METERS={};
+function buildMeters(L){const fm=+cfg.fanmin||30,cut=cfg.overclock?.cutoffPower||(L.maxPower||100)*1.15,cc=L.chipCeil||68,ck=L.chipCrit||80,vc=L.vrCeil||85,vk=L.vrCrit||100,mp=L.maxPower||100;
+ METERS={ct:{title:'ASIC temperature',unit:'°C',min:30,max:Math.max(90,ck+10),ticks:[{v:cc,label:'tuner ceiling',short:cc},{v:ck,label:'shutdown',short:ck}]},
+  vt:{title:'Regulator temperature',unit:'°C',min:30,max:Math.max(110,vk+10),ticks:[{v:vc,label:'tuner ceiling',short:vc},{v:vk,label:'shutdown',short:vk}]},
+  pw:{title:'Input power',unit:'W',min:0,max:cut,ticks:[{v:Math.round(mp*.95*10)/10,label:'tuner stops climbing',short:'',soft:true},{v:mp,label:'ceiling',short:Math.round(mp)},{v:Math.round(cut*10)/10,label:'emergency cut-off',short:Math.round(cut)}]},
+  fn:{title:'Fan speed',unit:'%',min:0,max:100,ticks:[{v:fm,label:'minimum',short:String(fm)},{v:100,label:'full',short:'100'}]}};
+ for(const k in METERS)$('m-'+k).innerHTML=meterHtml(k,METERS[k])}
+function setMeter(id,v,zone,txt){const o=METERS[id],f=v==null?0:Math.max(0,Math.min(1,(v-o.min)/(o.max-o.min))),e=$(id+'-f');e.style.strokeDashoffset=MLEN*(1-f);e.style.stroke=ZC[zone];
+ $(id+'-v').textContent=txt;const z=$(id+'-z');z.style.color=ZC[zone];z.querySelector('span').textContent=ZW[zone]}
+const teleFmt=(v,d)=>Number.isFinite(v)?v.toFixed(d):'--';
+const zoneOf=(v,ceil,crit)=>!Number.isFinite(v)?'none':v>=crit?'crit':v>=ceil?'warn':'ok';
+function barTiles(S,L){const st=(v,warn,bad)=>v>=bad?'var(--red)':v>=warn?'var(--orange)':'var(--green)';
+ $('ct').innerHTML=teleFmt(S.chipTemp,0)+'<small>°C</small>';$('ctb').style.width=pct(S.chipTemp,L.chipCrit||80);
+ $('vt').innerHTML=S.vrSensor===false?'--':teleFmt(S.vrTemp,0)+'<small>°C</small>';$('vtb').style.width=pct(S.vrTemp,L.vrCrit||100);
+ $('pw').innerHTML=teleFmt(S.power,2)+'<small>W</small>';$('pwb').style.width=pct(S.power,L.maxPower||100);
+ $('fn').innerHTML=S.fanPct+'<small>%</small>';$('fnb').style.width=S.fanPct+'%';
+ if(ember()){$('ctb').style.background=tempCol(S.chipTemp,L.chipCeil||68);$('vtb').style.background=tempCol(S.vrTemp,L.vrCeil||85);$('pwb').style.background=st(S.power,(L.maxPower||100)*.95,(L.maxPower||100)*1.05)}}
+function meters(S,L){const sig=JSON.stringify([L,cfg.overclock?.cutoffPower,cfg.fanmin]);if(sig!=meterSig){buildMeters(L);meterSig=sig}
+ setMeter('ct',S.chipTemp,zoneOf(S.chipTemp,L.chipCeil||68,L.chipCrit||80),teleFmt(S.chipTemp,1));
+ if(S.vrSensor===false)setMeter('vt',null,'none','--');else setMeter('vt',S.vrTemp,zoneOf(S.vrTemp,L.vrCeil||85,L.vrCrit||100),teleFmt(S.vrTemp,1));
+ const cut=cfg.overclock?.cutoffPower||(L.maxPower||100)*1.15;setMeter('pw',S.power,zoneOf(S.power,L.maxPower||100,cut),teleFmt(S.power,1));
+ const dead=(S.fans||[]).some(f=>f.connected&&!f.rpm);setMeter('fn',S.fanPct,dead?'crit':S.fanPct>=95?'warn':'ok',String(S.fanPct))}
+const feeCol=f=>ember()?mpCol(f):f<2?'#5b3fd9':f<5?'#3d7bff':f<10?'#1fbfa0':f<20?'#8fd12b':f<50?'#ffb21c':'#ff3b5c';
+const PROTO=['Stratum V1','V1 + TLS','Stratum V2'],PSHORT=['V1','TLS','SV2'];
+function arc(f){const r=88,cx=110,cy=110,a0=135*Math.PI/180,sw=270*Math.PI/180,p=t=>[cx+r*Math.cos(a0+sw*t),cy+r*Math.sin(a0+sw*t)];
+ const [x0,y0]=p(0),[x1,y1]=p(1),[xf,yf]=p(Math.max(.001,Math.min(1,f)));
+ $('garcbg').setAttribute('d',`M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}`);$('garc').setAttribute('d',`M${x0} ${y0}A${r} ${r} 0 ${f*270>180?1:0} 1 ${xf} ${yf}`)}
+const statusCol={mining:'var(--green)',setup:'var(--violet)',connecting:'var(--orange)',fault:'var(--red)',overheat:'var(--red)',paused:'var(--cyan)'};
+const phaseCol={fault:'var(--red)',off:'var(--dim)',locked:'var(--green)',backoff:'var(--orange)',manual:'var(--dim)'};
+// solo payout check (template.payout): 1 username isn't an address, 2 pays you, 3 doesn't
+function shortAddr(a){return a&&a.length>24?a.slice(0,12)+'…'+a.slice(-8):a}
+function payHtml(tm){
+ if(tm.payout==2){const pct=tm.totalSats?100*tm.payoutSats/tm.totalSats:0;
+  return `<span style="color:var(--green)">✓ ${(tm.payoutSats/1e8).toFixed(8)} ${cfg.chain==1?'BCH':'BTC'} to your address (${pct>99.95?100:pct.toFixed(1)}%)</span>`}
+ if(tm.payout==3)return `<span style="color:var(--red)" title="Fine for pooled mining. On a solo pool a block would not pay you: check the address in the pool username.">✗ not your address (${esc(shortAddr(tm.payoutAddr))})</span>`;
+ if(tm.payout==1)return '<span style="color:var(--dim)">pool account or unsupported address format; solo payout check unavailable</span>';
+ return '--'}
+function hashHtml(h){if(!h)return'';const z=(h.match(/^0*/)||[''])[0].length;return `<em>${h.slice(0,z)}</em>${h.slice(z)}`}
+
+function chips(c){$('chips').innerHTML=c.map((x,i)=>{const tot=x.ghs+x.errGhs,e=tot?100*x.errGhs/tot:0,per=S.expected/(c.length||4)||1;
+ const ceil=cfg.limits?.chipCeil||68,tc=ember()?tempCol(x.temp,ceil):x.temp>=ceil?'var(--red)':x.temp>=ceil-6?'var(--orange)':'var(--green)';
+ return `<div class="card"><i class="accent" style="background:var(--cyan)"></i><h3>ASIC ${i+1}${x.ownSensor?'':'<span class="tag" title="One board sensor shared by several chips">shared<span class="long"> sensor</span></span>'}</h3>
+ <div class="big">${x.ghs.toFixed(0)}<small>GH/s</small></div><div class="sub"><span style="color:${tc}">${x.ownSensor?'':'~'}${teleFmt(x.temp,0)}°C</span> · err ${e.toFixed(2)}%${x.mhz&&S.asicPowered!==false&&!S.safetyLocked?` · <b style="color:${x.mhz>S.freq?'var(--cyan)':'inherit'}" title="${x.mhz>S.freq?'Raised '+(x.mhz-S.freq)+' MHz above the chain clock by the per-chip tuner':'At the chain clock'}">${x.mhz} MHz</b>`:''}</div>
+ <div class="bar"><i style="width:${pct(x.ghs,per)};background:var(--cyan)"></i></div></div>`}).join('')}
+function blocks(m){
+ if(!m.valid){$('cubes').innerHTML=`<span class="meta">${esc(m.error||'Loading mempool…')}</span>`;return}
+ const nx=m.next.slice(0,3).reverse().map((b,i)=>`<div class="cube"><div class="t">${['~30 min','~20 min','next ~10 min'][i+3-Math.min(3,m.next.length)]}</div><div class="f" style="background:${ember()?`linear-gradient(to right,${mpCol(b.min)},${mpCol(b.fee)},${mpCol(b.max)})`:`linear-gradient(${feeCol(b.fee)},${feeCol(b.fee)}aa)`}">
+  <div><b>~${b.fee.toFixed(0)}</b> sat/vB</div><div>${b.min.toFixed(0)}–${b.max.toFixed(0)} sat/vB</div><div>${b.txs.toLocaleString()} txs</div></div></div>`).join('');
+ const mn=m.mined.slice(0,5).map(b=>`<div class="cube"><div class="t">${ago(b.time)}</div><div class="f" style="background:linear-gradient(${ember()?feeCol(b.fee):'#4a3fb0'},${feeCol(b.fee)}${ember()?'cc':'99'})">
+  <div><b>${b.height}</b></div><div>~${b.fee.toFixed(1)} sat/vB<br>${b.txs.toLocaleString()} txs</div><div>${esc(b.pool)}</div></div></div>`).join('');
+ $('cubes').innerHTML=nx+'<div class="sep"></div>'+mn;
+ $('fees').textContent=`fees ${m.feeFast.toFixed(0)} / ${m.feeHour.toFixed(0)} / ${m.feeEco.toFixed(0)} sat/vB`}
+
+let seenFirmware='';
+async function tick(){try{S=await (await fetch('/api/status',{cache:'no-store'})).json()}catch(e){return}
+ if(seenFirmware&&S.version&&seenFirmware!==S.version){location.reload();return}if(S.version)seenFirmware=S.version;
+ document.documentElement.dataset.scr=S.screen||'';
+ if(cfg.overclock && S.ocReason!==undefined){
+  Object.assign(cfg.overclock,{reason:S.ocReason,unlocked:S.ocUnlocked,active:S.overclocked,available:S.ocAvailable,safetyLocked:S.safetyLocked});
+  if(cfg.limits && (cfg.limits.maxFreq!==S.activeMaxFreq||cfg.limits.maxMv!==S.activeMaxMv||cfg.limits.maxPower!==S.activeMaxPower)){
+   Object.assign(cfg.limits,{maxFreq:S.activeMaxFreq,maxMv:S.activeMaxMv,maxPower:S.activeMaxPower});
+   refreshLimitDisplay();
+  }
+  ocUi();
+ }
+ const L=cfg.limits||{chipCrit:80,vrCrit:100,maxPower:100,maxFreq:750};
+ const [v,u]=hr(S.hashrate);$('hrv').textContent=v;$('hru').textContent=u;
+ const eff=S.expected?100*S.hashrate/S.expected:0;arc(S.hashrate/(L.maxFreq*(S.smallCores||2040)*(S.asicCount||4)/1000));
+ $('hrs').textContent=`err ${S.errorPct.toFixed(2)}%`;$('eff').textContent=eff.toFixed(0)+'% of theoretical';
+ const st=$('st');st.textContent=S.status+(S.purifier?' · purifier '+S.purifier:'');st.style.color=statusCol[S.status]||'var(--dim)';$('up').textContent='up '+dur(S.uptime);
+ $('fault').style.display=S.fault?'block':'none';
+ const stock=cfg.overclock?.stockFreq||0,df=stock?S.freq-stock:0;
+ $('ocpill').style.display=S.asicPowered!==false&&!S.safetyLocked&&S.overclocked&&df>0?'inline-flex':'none';
+ $('ocpill').textContent=df>0?'+'+df+' MHz vs stock':'Overclock enabled';
+ findShow(S.identify||0);$('fault').textContent='⚠ '+S.fault;
+ faultResetUi(S.safetyLocked,S.faultResetPending,S.fault);
+ const bars=cfg.tiles!=1;$('tele').classList.toggle('bars',bars);if(bars)barTiles(S,L);else meters(S,L);$('cts').textContent='hottest of '+(S.chipsDetected||S.asicCount||4)+' chips';
+ $('vts').textContent=teleFmt(S.vout,3)+' V · '+teleFmt(S.iout,1)+' A';
+ $('pws').textContent=teleFmt(S.hashrate>1&&Number.isFinite(S.power)?S.power/(S.hashrate/1000):null,1)+' J/TH · '+teleFmt(S.vin,2)+' V · input power';
+ $('fns').textContent=fanText(S);
+ chips(S.chips);blocks(S.mempool);fanStatus();
+ const t=S.tuner,tp=$('tph');tp.textContent=S.safetyLocked?'fault':S.asicPowered===false?'off':t.phase;const pc=phaseCol[tp.textContent]||(ember()?'var(--cyan)':'var(--violet)');tp.style.color=pc;if(ember())$('tbar').style.background=pc;
+ $('tpt').textContent=S.asicPowered===false?'ASIC power disabled':S.safetyLocked?'Safety shutdown requested':S.freq+' MHz · '+(S.coreMv/1000).toFixed(2)+' V';$('tnote').textContent=S.safetyLocked?(S.fault||'Safety lock active'):t.note+(t.windowS?' · '+t.elapsedS+'/'+t.windowS+' s':'');if(cur=='tuning'){headroom(S);tuningResult(S)};
+ $('tbar').style.width=(S.asicPowered===false||S.safetyLocked?0:t.phase=='locked'||t.phase=='manual'?100:t.progress)+'%';
+ $('tbest').textContent=S.safetyLocked?'Invalidated by fault':t.bestFreq?`${t.bestFreq} MHz @ ${t.bestMv} mV (${hr(t.bestGhs).join(' ')})`:'not validated yet';$('tsteps').textContent=t.steps;
+ // template + hash
+ const tm=S.template;if(tm.valid){$('nmh').textContent=tm.height.toLocaleString();
+  $('nmpool').textContent='pool '+(tm.pool+1)+' · '+(S.pools[tm.pool]?.host||'');$('nmrew').textContent=tm.rewardValid?tm.reward.toFixed(8)+' '+(cfg.chain==1?'BCH':'BTC'):'Unavailable (coinbase not decoded)';
+  $('nmtx').textContent='~'+(2**tm.branches).toLocaleString()+' (merkle depth '+tm.branches+')';$('nmprev').textContent=tm.prevHash;
+  $('nmpay').innerHTML=tm.rewardValid?payHtml(tm):'<span style="color:var(--dim)" title="The coinbase output format could not be verified. This does not affect share submission or the pool&#39;s accounting.">Not verifiable from this job</span>';
+  $('lhht').textContent=tm.height.toLocaleString();$('lhnd').textContent=sfx(S.pool.networkDiff);
+  const sig=tm.scriptSig||'';$('lhsig').textContent=sig.replace(/../g,b=>{const c=parseInt(b,16);return c>=32&&c<127?String.fromCharCode(c):'.'})||'--';$('lhsig').title=sig;
+  $('nmouts').innerHTML=(tm.outputs||[]).map(o=>`<div><span title="${esc(o.addr)}">${o.yours?'<b>you</b> · ':''}${esc(shortAddr(o.addr)||'non-standard script')}</span><span>${(o.sats/1e8).toFixed(8)} ${cfg.chain==1?'BCH':'BTC'}</span></div>`).join('')}
+ if(S.lastHash){$('lh').innerHTML=hashHtml(S.lastHash);$('lhd').textContent='diff '+sfx(S.lastHashDiff);
+  $('lhn').textContent=(S.lastHash.match(/^0*/)[0].length)+' leading zeros · '+S.hashesChecked.toLocaleString()+' nonce results verified locally (not pool accepted shares)'}
+ // pools mini list
+ $('pmode').textContent=S.pool.mode;
+ $('pmini').innerHTML=S.pools.map((p,i)=>p.enabled?`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span class="dot ${p.connected?'ok':'wait'}"></span>
+  <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.host)}</span><span class="tag">${PSHORT[p.proto]}</span><b>${p.workPct}%</b>
+  <span class="meta" style="color:var(--green)">${p.accepted}</span>/<span class="meta" style="color:var(--red)">${p.rejected}</span>${p.connected&&p.pingMs?`<span class="meta" title="Share response: from sending a share to the pool's answer">${p.pingMs} ms</span>`:''}</div>`:'').join('')||'<span class="meta">No pools enabled</span>';
+ $('pbest').textContent=sfx(S.pool.bestDiff);$('pbests').textContent=sfx(S.pool.sessionBest);$('pblk').textContent=S.pool.blocks;
+ const N=S.net||{};$('pnet').innerHTML=N.rttMs?`<b>${N.rttMs.toFixed(0)}</b> ms`+(N.lossPct?` · <b style="color:var(--${N.lossPct>=10?'red':'orange'})">${N.lossPct.toFixed(0)}%</b> loss`:' · no loss'):(N.target?'no answer':'--');
+ const ap=S.pools.find(p=>p.enabled&&p.connected&&p.pingMs);$('presp').innerHTML=ap?`<b>${ap.pingMs}</b> ms`+(S.pools.filter(p=>p.enabled).length>1?` <span class="meta">${esc(ap.host)}</span>`:''):'--';
+ const w=S.weather;$('wxt').textContent=w.valid?w.temp.toFixed(0)+'°':'--';$('wxi').innerHTML=w.valid?wxIcon(w.code,w.isDay):'';
+ $('wxd').innerHTML=w.valid?`L <b>${w.tmin.toFixed(0)}°</b> H <b>${w.tmax.toFixed(0)}°</b> · feels ${w.feels.toFixed(0)}° · ${w.humidity}% hum · ${w.wind.toFixed(0)} ${cfg.fahr?'mph':'km/h'}`:'';
+ const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d0=new Date().getDay();
+ $('wxdays').innerHTML=w.valid&&w.days?w.days.map((d,i)=>`<div style="flex:1;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;background:var(--track)"><span style="width:28px;height:28px;flex:none">${wxIcon(d.code,true).replace('width="48" height="48"','width="28" height="28"')}</span><div><div class="meta">${i?DN[(d0+i)%7]:'Today'}</div><div><b>${d.tmax.toFixed(0)}°</b> <span class="meta">${d.tmin.toFixed(0)}°</span></div></div></div>`).join(''):'';$('wxc').textContent=w.valid?w.text:'No weather';$('wxl').textContent=w.valid?w.city:w.error;
+ $('kup').textContent=dur(S.uptime);$('krssi').innerHTML=S.rssi?wifiSig(S.rssi):S.eth?.up?'Ethernet':'--';$('kboard').textContent=S.board||'--';$('kver').textContent='MassMod OC Edition v'+S.version;updShow(S);{const w=S.watchdog||{};$('kwd').textContent=(w.chain||w.pool)?`${w.chain} chip restart${w.chain==1?'':'s'}, ${w.pool} pool reconnect${w.pool==1?'':'s'}${w.last?' · '+w.last:''}`:'quiet';}
+ $('nip').textContent=S.ip||'--';$('ethrow').style.display=$('ethnote').style.display=$('ethonlyrow').style.display=S.eth?.present?'':'none';$('neth').textContent=S.eth?.up?'connected · '+S.eth.ip:'adapter fitted, no cable';$('hostin').placeholder=S.hostname?S.hostname+' (automatic)':'automatic';$('nrssi').innerHTML=S.rssi?wifiSig(S.rssi):'--';$('npmf').textContent=S.pmf===undefined?'--':S.pmf?'yes (802.11w)':'no, the router doesn\'t offer them';
+ $('sboard').textContent=S.board||'--';$('sver').textContent='AxeForge MassMod OC Edition '+S.version;$('schips').textContent=S.chipsDetected+' × '+(S.asicModel||'BM1370');$('svin').textContent=teleFmt(S.vin,2)+' V';
+ const ps=S.psu;$('spsu').innerHTML=!ps||ps.level=='unknown'?'measuring…':`<span style="color:${ps.level=='ok'?'var(--green)':ps.level=='weak'?'var(--orange)':'var(--red)'}">${ps.level}</span> · ${ps.load.toFixed(2)} V at ${ps.watts.toFixed(0)} W (${ps.sag.toFixed(1)}% below ${ps.nominal} V)`+(ps.mohm>0?` · ~${ps.mohm.toFixed(0)} mΩ`:'');
+ $('otabox').style.display=S.otaPending?'':'none';$('cwrow').style.display=S.asicCount>1?'':'none';priceLive(S.price);solarLive(S);{const q=$('quietst');q.textContent=S.quiet?'on now':document.querySelector('[name=quieton]').checked?'waiting':'off';q.style.color=S.quiet?'var(--cyan)':''}energyLive(S.energy);dustLive(S.dust);
+ $('svout').textContent=teleFmt(S.vout,3)+' V · '+teleFmt(S.iout,1)+' A';$('sfan2').textContent=S.fan2Rpm+' rpm';$('sheap').textContent=(S.freeHeap/1024|0)+' kB';$('sup').textContent=dur(S.uptime)+(S.resetReason?' (last reset: '+S.resetReason+')':'');
+ if(navv!==S.ip+S.version){navv=S.ip+S.version;
+  // release builds link to their tag's source, local and dev builds to the repo
+  const src=SRC+(/^\d+\.\d+\.\d+$/.test(S.version)?'/tree/v'+S.version:'');
+  $('navfoot').innerHTML=esc(S.ip||'')+` · <a href="${src}" target="_blank" rel="noopener" title="Source code">v${esc(S.version)}</a>`;}
+ $('edsmall').style.display=S.screen=='tdisplay'?'':'none';
+ if(cur=='pools')poolLive()}
+/* ---------------- generic settings forms */
+function fanText(S){const f=(S.fans||[]).filter(x=>x.connected);
+ return f.length?f.length+(f.length>1?' fans · ':' fan · ')+f.map(x=>x.rpm).join(' / ')+' rpm':'no fan detected'}
+function fanStatus(){(S.fans||[]).forEach((f,i)=>{const e=$('fan'+(i+1)+'st');if(e)e.textContent=f.connected?`connected · ${f.rpm} rpm at ${f.speedPerc}%`:'nothing connected'})}
+function setTheme(t){const n=t==1?'paper':t==2?'ember':t==3?'dtv':'';document.documentElement.dataset.theme=n;try{localStorage.setItem('af-theme',n)}catch(e){}
+ document.querySelector('meta[name=theme-color]').content=t==1?'#f3f1ea':t==2?'#0a0a0b':t==3?'#000000':'#070a10';dtvBH(n=='dtv')}
+/* ---------------- swarm */
+let SW=null;
+async function loadSwarm(){try{SW=await (await fetch('/api/swarm')).json()}catch(e){return}
+ const M=SW.miners||[],ok=m=>m.hashrate<1e5,on=M.filter(m=>m.online);  // >100 TH/s from one small miner is a broken counter
+ const ths=on.filter(ok).reduce((a,m)=>a+m.hashrate,0),w=on.reduce((a,m)=>a+m.power,0);
+ $('swon').textContent=on.length+' / '+M.length;$('swonsub').textContent=M.length-on.length?(M.length-on.length)+' not answering':'all answering';
+ const h=hr(ths);$('swhr').innerHTML=h[0]+'<small>'+h[1]+'</small>';
+ $('swpw').innerHTML=w.toFixed(0)+'<small>W</small>';$('swjth').textContent=ths>1?(w/(ths/1000)).toFixed(1)+' J/TH':'';
+ const b=M.reduce((a,m)=>m.best>a.best?m:a,{best:0});$('swbest').textContent=b.best?sfx(b.best):'--';$('swbestby').textContent=b.best?(b.self?'this miner':b.name||b.ip):'';
+ $('swscan').textContent=SW.scanning?'scanning…':'updates every 15 s';{const r=$('swres');r.style.display=SW.acting||SW.actionResult?'':'none';r.textContent=SW.acting?'Sending...':SW.actionResult||''}
+ const up=s=>s>=86400?(s/86400|0)+'d '+(s/3600%24|0)+'h':(s/3600|0)+'h '+(s/60%60|0)+'m';
+ $('swt').innerHTML='<tr><th>Miner</th><th>Model</th><th class="r">Hashrate</th><th class="r">Temp</th><th class="r">Power</th><th class="r">Shares</th><th class="r">Best</th><th class="r">Uptime</th><th></th></tr>'+
+  M.map(m=>{const x=hr(m.hashrate);return `<tr class="${m.online?'':'off'}"><td><span class="dot ${m.online?'ok':''}" style="display:inline-block;margin-right:8px"></span>`+
+  (m.self?'<b>This miner</b>':`<a href="http://${esc(m.ip)}/" target="_blank" rel="noopener">${esc(m.name||m.ip)}</a>`)+`<div class="sub">${esc(m.ip)} · ${esc(m.kind)} ${esc(m.version)}${m.worker?' · '+esc(m.worker):''}</div></td>`+
+  `<td>${esc(m.model||'--')}</td><td class="r">${!m.online?'--':ok(m)?x[0]+' '+x[1]:'<span style="color:var(--red)" title="The miner reports an impossible value">invalid</span>'}</td><td class="r">${m.online?m.temp.toFixed(1)+'°C':'--'}</td><td class="r">${m.online?m.power.toFixed(2)+' W':'--'}</td>`+
+  `<td class="r">${m.accepted} / ${m.rejected}</td><td class="r">${m.best?sfx(m.best):'--'}</td><td class="r">${m.online?up(m.uptime):(m.ago>0?'seen '+up(m.ago)+' ago':'not seen since boot')}</td>`+
+  `<td class="r">${m.self?'':`<button class="btn alt sm" onclick="swDel('${esc(m.ip)}')">Remove</button>`}</td></tr>`}).join('')}
+async function swAdd(){const ip=$('swip').value.trim();if(!ip)return;await act('/api/swarm',JSON.stringify({add:ip}));$('swip').value='';setTimeout(loadSwarm,3000)}
+async function swDel(ip){await act('/api/swarm',JSON.stringify({remove:ip}));loadSwarm()}
+async function swScan(){await act('/api/swarm',JSON.stringify({scan:true}));loadSwarm()}
+setInterval(()=>{if(cur=='swarm'&&!document.hidden)loadSwarm()},5000);
+const WALL_CAL_FIELDS=new Set(['wcin1','wcac1','wcin2','wcac2']);
+function refreshLimitDisplay(){const L=cfg.limits;if(!L)return;
+ const fr=document.querySelector('[name=freq]'),mv=document.querySelector('[name=mv]');
+ fr.max=$('fnum').max=L.maxFreq;mv.max=$('mvnum').max=L.maxMv;
+ $('lims').innerHTML=[[L.maxFreq+' MHz','max clock'],[L.minMv+'–'+L.maxMv+' mV','core voltage'],[L.chipCeil+'°C','chip ceiling'],[L.chipCrit+'°C','chip shutdown'],[L.vrCeil+'°C','VR ceiling'],[L.vrCrit+'°C','VR shutdown'],[(+L.maxPower).toFixed(L.maxPower%1?1:0)+' W','max power']]
+  .map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+}
+const renderedSettings = new WeakMap();
+function renderedValue(el){return el.type==='checkbox'?el.checked:el.name==='freq'?$('fnum').value:el.name==='mv'?$('mvnum').value:el.value;}
+async function loadCfg(){cfg=await (await fetch('/api/settings')).json();setTheme(cfg.theme);
+ // the board's limits go on the sliders first: a range input can't hold a value
+ // outside its min/max, and saving the form would send the clamped one (#89)
+ const L=cfg.limits,fr=document.querySelector('[name=freq]'),mv=document.querySelector('[name=mv]');
+ fr.min=$('fnum').min=L.minFreq||100;fr.max=$('fnum').max=L.maxFreq;mv.min=$('mvnum').min=L.minMv;mv.max=$('mvnum').max=L.maxMv;
+ document.querySelectorAll('form[data-f] [name]').forEach(e=>{
+  const v=cfg[e.name];if(v===undefined)return;
+  if(e.type==='checkbox')e.checked=!!v;
+  else if(e.name==='eprice')e.value=Number(v).toFixed(3);
+  else if(WALL_CAL_FIELDS.has(e.name))e.value=Number(v)>0?Number(v).toFixed(1):'';
+  else e.value=v;
+  e.dispatchEvent(new Event('input'));
+});
+ $('fnum').value=cfg.freq; $('mvnum').value=cfg.mv; // retain requested point even while live limits are lower
+ const automationLocked=!!cfg.automationReviewLocked;
+ $('automationReviewNote').style.display=automationLocked?'':'none';
+ for(const name of ['quieton','solaron','heateron']){
+  const el=document.querySelector('[name='+name+']');el.disabled=automationLocked;
+  if(automationLocked)el.checked=false;
+ }
+ ocUi();
+ faultResetUi(cfg.overclock?.safetyLocked,cfg.overclock?.faultResetPending,S?.fault);
+ refreshLimitDisplay();
+ $('jobms').placeholder=cfg.jobmsDefault+' (default)';$('vrrow').style.display=cfg.vrSupported?'':'none';
+ $('baprow').style.display=cfg.hasBap?'':'none';$('otaguard').checked=!!cfg.otaguard;$('autoupd').checked=!!cfg.autoupdate;$('chipworkers').checked=!!cfg.chipworkers;
+ {const pu=document.querySelector('[name=priceurl]');pu.value='';pu.placeholder=cfg.priceurlSet?'saved (hidden) · type to replace':'https://example.com/price.json'}$('chiprow').style.display=cfg.chipClock?'':'none';goalUi();priceUi();
+ notifyForm();pagesFrom(cfg.pages);$('pauto').checked=!!cfg.poolauto;{const su=document.querySelector('[name=solarurl]');su.value='';su.placeholder=cfg.solarurlSet?'saved (hidden) · type to replace':'http://192.168.1.50/status'}{const mp=document.querySelector('[name=mqttpass]');mp.value='';mp.placeholder=cfg.mqttpassSet?'saved (hidden)':''}
+ document.querySelectorAll('form[data-f] [name]').forEach(el=>renderedSettings.set(el,renderedValue(el)));
+}
+document.querySelectorAll('form[data-f]').forEach(f => f.onsubmit = e => {
+  e.preventDefault();
+  const d = {};
+
+  f.querySelectorAll('[name]').forEach(el => {
+    if(el.disabled || !renderedSettings.has(el) || renderedValue(el)===renderedSettings.get(el)) return;
+    const previous = cfg[el.name];
+    const numeric = el.type === 'range' || el.type === 'number' ||
+      (el.tagName === 'SELECT' && typeof previous === 'number');
+    const raw = el.name==='freq' ? $('fnum').value : el.name==='mv' ? $('mvnum').value : el.value;
+    const value = el.type === 'checkbox' ? el.checked :
+      numeric ? Number(raw) : raw;
+    if (numeric && (raw === '' || !Number.isFinite(value))) return;
+
+    // A displayed decimal must not be mistaken for an edited float32 value.
+    // Use the same precision as the form; a deliberate 0.1 W edit still saves.
+    const changed = typeof value === 'number' && typeof previous === 'number'
+      ? (WALL_CAL_FIELDS.has(el.name)
+          ? value !== Math.round(previous * 10) / 10
+          : Math.abs(value - previous) > 0.000001)
+      : value !== previous;
+    if (previous === undefined) {
+      if (value !== '' && value !== null) d[el.name] = value;
+    } else if (changed) {
+      d[el.name] = value;
+    }
+  });
+
+  if (!Object.keys(d).length) {
+    toast('No changes to save');
+    return;
+  }
+
+  act('/api/settings', JSON.stringify(d)).then(loadCfg);
+});
+
+/* ---------------- tuning goal & electricity price */
+function goalUi(){const g=+$('tgoal').value;$('pcaprow').style.display='';
+ $('goalnote').textContent=['Climbs until a thermal, power or error wall.','Same climb, but the wall is your power limit (measured at the input, below the board limit of '+(cfg.limits?.maxPower?(+cfg.limits.maxPower).toFixed(cfg.limits.maxPower%1?1:0):'?')+' W).','Holds the voltage, climbs while joules per terahash keep falling, then trims the voltage.'][g]}
+function priceUi(){const u=+$('pricesrc').value==1;$('pzrow').style.display=u?'none':'';$('purlrow').style.display=u?'':'none';$('punit').textContent=u?'(the URL\'s unit)':'ct/kWh';
+ $('pnote').textContent=u?'Any URL that returns JSON with the price in it, read every 5 minutes. A Home Assistant sensor needs a token, so put it behind a public template or proxy.':'Wholesale day-ahead price (no taxes or grid fees) from energy-charts.info, for your bidding zone.'}
+function priceLive(p){if(!p)return;const st=$('pricest');
+ if(!p.on){st.textContent='off';st.style.color='';$('pbars').innerHTML='';$('pinfo').textContent='';return}
+ st.textContent=p.pausing?'paused':'mining';st.style.color=p.pausing?'var(--cyan)':'var(--green)';
+ const now=p.now!==undefined?p.now.toFixed(2)+' '+(p.unit||''):'no price';
+ $('pinfo').textContent=p.error?'⚠ '+p.error:('Now '+now+' · limit '+p.max+' '+(p.unit||'')+(p.slots?.length?' · next '+Math.round(p.slots.length*p.step/3600)+' h':''));
+ const sl=p.slots||[],v=sl.filter(x=>x!==null),hi=Math.max(p.max,...v,0.01),lo=Math.min(0,...v);
+ $('pbars').innerHTML=sl.map(x=>x===null?'<i style="height:0"></i>':`<i class="${x>p.max?'hi':''}" style="height:${Math.max(2,100*(x-lo)/(hi-lo))}%" title="${x} ct/kWh"></i>`).join('')}
+
+/* ---------------- backup */
+const NOBACKUP=['solarurlSet','mqttpassSet','mqtturi','mqttuser','ssid','hostname','wpass','limits','overclock','discordSet','tgSet','tgchat','hasBap','hasEth','vrSupported','chipClock','jobmsDefault','priceurlSet'];
+async function backup(){const [s,p]=await Promise.all([fetch('/api/settings').then(r=>r.json()),fetch('/api/pools').then(r=>r.json())]);
+ NOBACKUP.forEach(k=>delete s[k]);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({axeforge:S.version,board:S.board,settings:s,pools:p},null,1)],{type:'application/json'}));
+ a.download='axeforge-'+(S.hostname||'miner')+'.json';a.click();URL.revokeObjectURL(a.href)}
+async function restore(el){const f=el.files[0];el.value='';if(!f)return;let b;try{b=JSON.parse(await f.text())}catch(e){return toast('That file is not a backup')}
+ if(!b.settings||!b.pools)return toast('That file is not a backup');
+ if(!confirm('Load settings from '+f.name+(b.board?' ('+b.board+')':'')+'? This replaces the pools and settings on this miner.'))return;
+ NOBACKUP.forEach(k=>delete b.settings[k]);
+ await act('/api/pools',JSON.stringify(b.pools));await act('/api/settings',JSON.stringify(b.settings));loadCfg()}
+
+/* ---------------- overclock */
+function ocUi(){const o=cfg.overclock;if(!o)return;const st=$('ocst'),b=$('ocbtn');
+ if(o.safetyLocked){st.textContent='SAFETY LOCK';b.style.display='none';$('ocnote').textContent='ASIC power locked after a terminal fault or unreadable safety storage. Disconnect and inspect the hardware; reboot and restore-stock do not clear the lock. Use System → Safety & Fault Recovery after inspection.';return;}
+ st.textContent=o.active?'on':o.unlocked?'paused':o.available?'off':'not available';st.style.color=o.active?'var(--orange)':'';
+ b.style.display=o.available||o.unlocked?'':'none';b.textContent=o.unlocked?'Back to stock limits':'Unlock overclocking…';
+ $('ocnote').textContent=!o.available?(o.reason||'OC unavailable')+'. Active limits: '+o.stockFreq+' MHz, '+o.stockMv+' mV and '+o.stockPower+' W.'
+  :(o.unlocked?(o.active?'Overclocked: up to ':'Unlocked, but paused — '+(o.reason||'waiting for eligibility')+': ')+cfg.limits.maxFreq+' MHz, '+cfg.limits.maxMv+' mV and '+cfg.limits.maxPower.toFixed(0)+' W board limit for the tuner and manual settings (stock: '+o.stockFreq+' MHz, '+o.stockMv+' mV, '+o.stockPower+' W).'
+  :'Stock limits: '+o.stockFreq+' MHz, '+o.stockMv+' mV, '+o.stockPower+' W. Unlocking lets the tuner and manual settings go past them, up to provisional hardware-specific limits, not a guaranteed safe frequency.')
+  +' Temperature ceilings and emergency cut-offs never move (power cut at '+o.cutoffPower.toFixed(0)+' W). Changing it starts a new tuner search.'}
+function faultResetUi(locked,pending,reason){
+ $('faultresetcard').style.display=locked||pending?'':'none';
+ $('faultresetbtn').disabled=!!pending;
+ $('faultresetreason').textContent=pending?'Factory restart requested; wait for startup.':(reason||'Persistent safety lock.');
+}
+async function resetSafetyFault(){
+ const o=cfg.overclock||{};const max=Number(o.stockPower);
+ const cap=Number(prompt('Enter a PSU-appropriate board input power cap in watts (maximum '+max+' W). Allow headroom for external cooling and wiring.',cfg.pcap>0?String(cfg.pcap):''));
+ if(!Number.isInteger(cap)||cap<1||cap>max){toast('A valid board power cap is required.');return;}
+ const t=prompt('Confirm that you disconnected power, inspected the hardware, corrected the fault, and verified the PSU and cooling (including liquid flow if fitted). Reset will discard old tuning profiles and restart at factory settings. It does not guarantee safe operation.\n\nType RESET FAULT to proceed.');
+ if(t===null||t.trim()!=='RESET FAULT')return;
+ try{
+  const r=await fetch('/api/settings',{method:'POST',body:JSON.stringify({resetSafetyFault:true,confirm:'RESET FAULT',resetPowerCap:cap})});
+  toast(await r.text());if(r.ok)$('faultresetbtn').disabled=true;
+ }catch(e){toast('Fault reset request failed');}
+}
+async function restoreStockAsics(){
+ const o=cfg.overclock||{},clock=Number.isFinite(o.factoryFreq)?o.factoryFreq+' MHz':'factory frequency',
+       volt=Number.isFinite(o.factoryMv)?o.factoryMv+' mV':'factory voltage';
+ if(!confirm('Restore stock ASIC settings ('+clock+' / '+volt+')?\n\nThis sets the active ASIC clock and voltage to stock, disables automatic/per-chip tuning and restarts the miner. Your saved tuning profiles, per-chip offsets, overclock permissions, Wi-Fi, pools, and calibration are preserved.'))return;
+ try{
+  const r=await fetch('/api/settings',{method:'POST',body:JSON.stringify({restoreStockAsics:true,confirm:'RESTORE STOCK'})});
+  const msg=await r.text();toast(msg);
+  if(!r.ok)console.warn('Stock ASIC reset refused:',r.status,msg);
+ }catch(e){toast('Stock ASIC reset request failed')}
+}
+async function ocToggle(){const o=cfg.overclock;
+ if(o.unlocked){await act('/api/settings',JSON.stringify({overclock:false}));return loadCfg()}
+ const t=prompt('WARNING: Experimental overclocking may cause instability, shortened component life, permanent damage, electrical hazards, fire or warranty loss. Protective mechanisms and successful validation do NOT guarantee safe operation. A selectable setting is not a safe rating. MassMod expands experimental frequency ceilings; the hardware may fail well below them. Verify the PSU, wiring, connectors and cooling, and set an appropriate board input power cap. Software is provided AS IS without warranty to the extent permitted by applicable law. You accept the risks of operating beyond factory specifications.\n\nType OVERCLOCK to acknowledge and unlock.');
+ if(t===null)return;await act('/api/settings',JSON.stringify({overclock:true,confirm:t.trim(),ocWarningRev:o.warningRev||0}));loadCfg()}
+
+/* ---------------- measured result, independent of a board-envelope search */
+function tuningResult(S){
+ const t=S.tuner||{},auto=!!cfg.atune,phase=t.phase||'off';
+ if(S.asicPowered===false||S.safetyLocked){
+  $('trst').textContent=S.safetyLocked?'fault':'off';
+  $('trnote').textContent=S.fault||'ASIC power disabled';
+  $('trvalues').innerHTML='<div>Operating point</div><div>'+(S.asicPowered===false?'ASIC power disabled':'Safety shutdown requested')+'</div>';
+  $('trchip').textContent='Live clock reporting suspended';return;
+ }
+ const valid=(t.bestFreq||0)>0 && (t.bestMv||0)>0 &&
+    (phase=='locked'||phase=='measuring'||phase=='backoff');
+ $('trst').textContent=phase;
+ $('trnote').textContent=(t.note||'')+(t.windowS?' · '+t.elapsedS+'/'+t.windowS+' s':'')+(t.chipResult?' · '+t.chipResult:'');
+ const chipClocks=(S.chips||[]).slice(0,S.chipsDetected||S.asicCount||0).map((c,i)=>({chip:i+1,mhz:c.mhz})).filter(x=>Number.isFinite(x.mhz));
+ const baseline=Number.isFinite(S.freq)?S.freq:0;
+ const exceptions=chipClocks.filter(x=>x.mhz!==baseline);
+ const mode=auto?'Automatic tuning':'Manual tuning';
+ const point=(t.bestFreq||0)>0&&t.bestGhs>0?`${t.bestFreq} MHz @ ${t.bestMv} mV`:'Not yet validated';
+ const requested=auto?'Automatic search':`${S.requestedFreq??cfg.freq} MHz @ ${S.requestedMv??cfg.mv} mV`;
+ const applied=baseline?`${baseline} MHz @ ${S.coreMv} mV`:'Not available';
+ const measured=t.bestGhs>0?(t.bestGhs/1000).toFixed(2)+' TH/s':'Awaiting stable measurement';
+ const inputW=Number.isFinite(S.power)?teleFmt(S.power,1)+' W (board input)':'--';
+ // The factory clock comes from the detected regulator (700 MHz on six-phase
+ // NerdOctaxe-g, 600 MHz on four-phase), never from the compiled OC ceiling.
+ const factory=cfg.overclock?.factoryFreq;
+ const dif=Number.isFinite(factory)&&factory>0&&baseline>0?baseline-factory:null;
+ const delta=dif===null?'--':(dif>0?`+${dif} MHz above stock`:dif<0?`${-dif} MHz below stock`:'at stock clock');
+ const chipMHz=chipClocks.map(x=>x.mhz);
+ const lo=chipMHz.length?Math.min(...chipMHz):0,hi=chipMHz.length?Math.max(...chipMHz):0;
+ const effective=chipMHz.length?(lo===hi?`${lo} MHz (all ${chipMHz.length} ASICs)`:`${lo}–${hi} MHz (per-chip)`):'--';
+ $('trvalues').innerHTML='<div>Mode</div><div>'+mode+'</div>'+
+  '<div>Requested</div><div>'+requested+'</div>'+
+  '<div>Applied base</div><div>'+applied+'</div>'+
+  '<div>Last measured stable base</div><div>'+point+'</div>'+
+  '<div>Effective ASIC clocks</div><div>'+effective+'</div>'+
+  '<div>Validated hashrate</div><div>'+measured+'</div>'+
+  '<div>Input power</div><div>'+inputW+'</div>'+
+  '<div>Stock comparison (base)</div><div>'+delta+'</div>';
+ $('trchip').textContent=chipClocks.length?
+  (exceptions.length?'Per-chip active: '+exceptions.map(x=>'ASIC '+x.chip+' '+x.mhz+' MHz ('+(x.mhz-baseline>0?'+':'')+(x.mhz-baseline)+' MHz)').join(' · ')
+   :'Per-chip clocks: all '+baseline+' MHz'):'Per-chip clocks not available';
+}
+
+/* ---------------- measured headroom: the lock, what ended the climb, and the envelope it would justify */
+const WALLS={gate:'the clock limit',mvgate:'the voltage limit',thermal:'the temperature ceiling',power:'the power ceiling',errors:'hardware errors',hold:'a fault hold',peak:'the efficiency peak'};
+let hrToml='';
+const setText=(el,v)=>{if(el.textContent!==v)el.textContent=v};  // unchanged text keeps a selection in place
+function headroom(S){const t=S.tuner,o=cfg.overclock,st=$('hrst'),n=$('hrnote'),p=$('hrtoml'),b=$('hrbtns');if(!o||!t)return;
+ const file='boards/'+o.boardId+'.toml',hide=()=>{p.style.display=b.style.display='none';hrToml=''};
+ if(S.asicPowered===false||S.safetyLocked){setText(st,'not running');setText(n,'No live headroom measurement while ASIC power is off or locked.');return hide()}
+ if(!((t.phase=='locked'||t.phase=='backoff')&&t.bestFreq>0&&t.wall)){
+  const locked=(t.phase=='locked'||t.phase=='backoff')&&t.bestFreq>0;
+  setText(st,locked?'no measured wall':t.phase=='manual'?'manual mode':'waiting for measurement');
+  setText(n,locked?'Current result: '+t.bestFreq+' MHz @ '+t.bestMv+' mV, '+(t.bestGhs>0?(t.bestGhs/1000).toFixed(2)+' TH/s':'hashrate awaiting measurement')+'. This '+(cfg.atune?'restored or incomplete automatic lock':'manual point')+' has no measured climb boundary; no board overclock envelope can be inferred from it.':
+   'The tuning result above shows live clocks. A board headroom envelope requires a full automatic search that reaches a measured limit.');return hide()}
+ const lock='Locked '+t.bestFreq+' MHz @ '+t.bestMv+' mV, '+(t.bestGhs/1000).toFixed(2)+' TH/s, at most '+t.peakW.toFixed(0)+' W while stable. ';
+ // a climb the user's settings ended says nothing about the board
+ const capped=t.goal==1&&cfg.pcap>0&&cfg.pcap<cfg.limits.maxPower;
+ const why=t.goal==2||t.wall=='peak'?'the efficiency goal stops at the best J/TH, not at a wall':capped?'your power limit ('+cfg.pcap+' W) ended the climb, not the board':t.wall=='hold'?'a fault held the clock down':'';
+ if(why){setText(st,'not a measurement');setText(n,lock+'This search can\'t measure headroom: '+why+'. To measure, set the goal to most hashrate with no power limit and start a new search.');return hide()}
+ const df=Math.max(0,t.bestFreq-o.stockFreq),dmv=Math.max(0,t.bestMv-o.stockMv),dp=o.stockPower>0?Math.max(0,Math.ceil((t.peakW/o.stockPower-1)*100)):0;
+ // exactly what the lock used, never rounded past it
+ const env={freq_mhz:df,mv:dmv,power_pct:Math.min(o.maxPowerPct,dp)},gate=t.wall=='gate'||t.wall=='mvgate',none=!df&&!dmv&&!dp;
+ const over=[df&&df+' MHz',dmv&&dmv+' mV',dp&&env.power_pct+' % power'].filter(Boolean).join(', ');
+ const cur=o.envFreq||o.envMv||o.envPowerPct?'The board file\'s envelope is +'+o.envFreq+' MHz, +'+o.envMv+' mV, +'+o.envPowerPct+' % power.':'This board has no envelope.';
+ setText(st,gate?'inconclusive':'measured');
+ setText(n,lock+'The wall: '+WALLS[t.wall]+' at '+t.wallFreq+' MHz @ '+t.wallMv+' mV'+(t.wallWatch?', found later while watching the lock. ':'. ')
+  +(gate?'It reached '+WALLS[t.wall]+' without finding a wall, so the real headroom is still unknown; the block below is only what this search proved. To find the wall the limit has to move: see boards/README.md, "Measuring an envelope". '
+   :none?'That is inside the stock limits ('+o.stockFreq+' MHz, '+o.stockMv+' mV, '+o.stockPower+' W): this board needs no envelope, which is worth reporting too. '
+   :'Over the stock limits by '+over+': the block below is exactly what this lock used. ')
+  +cur+' Copy it into the board file, or open the issue with it filled in.');
+ const date=new Date().toISOString().slice(0,10),bn=(S.board||o.boardId).trim();
+ const toml='# '+bn+', '+date+': locked '+t.bestFreq+' MHz @ '+t.bestMv+' mV, '+(t.bestGhs/1000).toFixed(2)+' TH/s, up to '+t.peakW.toFixed(0)+' W while stable.\n# Wall: '+WALLS[t.wall]+' at '+t.wallFreq+' MHz @ '+t.wallMv+' mV; chips '+t.peakChipC.toFixed(0)+' C, VR '+t.peakVrC.toFixed(0)+' C.\n[envelope]\npower_pct = '+env.power_pct+'\nmv = '+env.mv+'\nfreq_mhz = '+env.freq_mhz;
+ if(toml===hrToml&&p.style.display=='')return;
+ hrToml=toml;setText(p,toml);p.style.display=b.style.display='';
+ const q=encodeURIComponent;$('hrissue').href=SRC+'/issues/new?template=envelope.yml&title='+q('envelope: '+bn)+'&board='+q(bn)+'&version='+q(S.version||'')+'&toml='+q(toml)}
+// navigator.clipboard exists only on https or localhost; the miner is plain http on the LAN
+function hrCopy(){const manual=()=>{const r=document.createRange(),sel=getSelection();r.selectNodeContents($('hrtoml'));sel.removeAllRanges();sel.addRange(r);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(ok?'Copied':'Selected: press Ctrl+C (⌘C on a Mac) to copy')};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(hrToml).then(()=>toast('Copied'),manual);else manual()}
+
+/* ---------------- power bill & odds, heatsink */
+function oddsTxt(p){return p>=0.995?'almost certain':p>=0.01?(100*p).toFixed(p<0.1?1:0)+'%':'1 in '+Math.round(1/p).toLocaleString()}
+function money(v,c){return v===undefined?'--':(c||'')+(v<10?v.toFixed(2):Math.round(v).toLocaleString())}
+function energyLive(e){if(!e)return;const c=e.currency;
+ $('enfrom').textContent=e.priceFrom=='yours'?'your price':e.priceFrom=='market'?'market price':'no price set';
+ $('entoday').textContent=e.kwhToday.toFixed(2)+' kWh'+(e.price!==undefined?' · '+money(e.costToday,c):'');
+ $('enday').textContent=e.costPerDay!==undefined?money(e.costPerDay,c):'--';
+ $('ensince').textContent=e.since?new Date(e.since*1000).toLocaleDateString():'start';
+ $('entotal').textContent=e.kwhTotal.toFixed(1)+' kWh'+(e.price!==undefined?' · '+money(e.costTotal,c):'');
+ $('odday').textContent=e.oddsDay!==undefined?oddsTxt(e.oddsDay):'--';$('odmonth').textContent=e.oddsMonth!==undefined?oddsTxt(e.oddsMonth):'--';
+ $('odyear').textContent=e.oddsYear!==undefined?oddsTxt(e.oddsYear):'--';
+ $('odevery').textContent=e.yearsPerBlock!==undefined?(e.yearsPerBlock>=2?Math.round(e.yearsPerBlock).toLocaleString()+' years':Math.round(e.yearsPerBlock*365)+' days'):'--';
+$('ennote').textContent=(e.wallCalibrated?'Estimated AC wall power '+e.estimatedWallW.toFixed(1)+' W (reported miner input '+e.inputW.toFixed(1)+' W). ':'Input-power estimate only: PSU losses, pump and fans are not fully counted. Calibrate with two AC wall-meter readings under Tuning. ')+(e.priceFrom=='none'?'Set your electricity price under Tuning to see estimated costs. ':'')+'Solo block odds assume constant network difficulty and hashrate; they are not a forecast of pooled mining payouts.';}
+function dustLive(d){if(!d)return;const st=$('dustst');
+ st.textContent=d.state=='dirty'?'clean it':d.state=='ok'?'clean':'learning';st.style.color=d.state=='dirty'?'var(--orange)':d.state=='ok'?'var(--green)':'';
+ const c1=v=>(+v).toFixed(1);$('dustt').textContent=d.temp!==undefined?c1(d.temp)+' °C (clean: '+c1(d.baseTemp)+' °C)':d.baseTemp!==undefined?c1(d.baseTemp)+' °C so far':'--';
+ $('dustf').textContent=d.fan!==undefined?d.fan+'% (clean: '+d.baseFan+'%)':d.baseFan!==undefined?d.baseFan+'% so far':'--';
+ $('dustbtn').style.display=d.state=='dirty'?'':'none';
+ $('dustnote').textContent=d.state=='dirty'?'Running '+c1(Math.max(0,d.dTemp))+' °C warmer, fan '+Math.max(0,d.dFan)+' points harder than when it was clean, at the same power. Switch it off and inspect '+(typeof HW!=='undefined'&&HW?.cooling==='liquid'?'radiators, fans, pump and coolant flow.':'heatsink, fans and air path.')
+  :d.state=='ok'?'Running like it did clean ('+(d.dTemp>=0?'+':'')+c1(d.dTemp)+' °C, fan '+(d.dFan>=0?'+':'')+d.dFan+' points).'
+  :'Learning how this miner runs at '+(d.refW||'its usual')+(d.refW?' W':' power')+': '+d.baseDays+' of 7 days. It needs a few hours a day of steady mining with the fan on auto.'}
+
+/* ---------------- pools editor */
+let P={pools:[],mode:'split'};
+async function loadPools(){P=await (await fetch('/api/pools')).json();setMode(P.mode);renderPools()}
+function setMode(m){P.mode=m;document.querySelectorAll('#pmodeseg button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));
+ $('pmodenote').textContent=m=='split'?'Every enabled pool gets jobs in proportion to its weight. Shares go to the pool whose job found them.':'All work goes to the first connected pool in the list; the next one takes over if it drops.';
+ document.querySelectorAll('.wrow').forEach(e=>e.style.display=m=='split'?'':'none');$('pautorow').style.display=m=='failover'?'':'none'}
+document.querySelectorAll('#pmodeseg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function renderPools(){$('pooleds').innerHTML=P.pools.map((p,i)=>`<div class="pool ${p.enabled?'':'off'}" id="pe${i}">
+ <div class="hd"><span class="dot" id="pd${i}"></span><b>Pool ${i+1}${i==0?' · primary':''}</b><span class="tag" id="ps${i}"></span>
+  <input class="tg" type="checkbox" ${p.enabled?'checked':''} onchange="P.pools[${i}].enabled=this.checked;$('pe${i}').classList.toggle('off',!this.checked)"></div>
+ <div class="pstat" id="pl${i}"></div>
+ <div class="row"><div style="grid-column:span 2"><label>Host</label><input value="${esc(p.url)}" oninput="P.pools[${i}].url=this.value.replace(/^stratum\\+(tcp|ssl):\\/\\//,'')" placeholder="pool.example.com"></div>
+  <div><label>Port</label><input type="number" value="${p.port}" oninput="P.pools[${i}].port=+this.value"></div>
+  <div><label>Protocol</label><select onchange="P.pools[${i}].proto=+this.value;$('k${i}').style.display=this.value==2?'':'none'">${PROTO.map((n,j)=>`<option value="${j}" ${p.proto==j?'selected':''}>${n}</option>`).join('')}</select></div></div>
+ <div class="row"><div style="grid-column:span 2"><label>Worker (pool account / address.name)</label><input value="${esc(p.user)}" oninput="P.pools[${i}].user=this.value" autocomplete="off"></div>
+  <div><label title="Left empty, the saved password is kept.">Password</label><input value="${esc(p.pass)}" oninput="P.pools[${i}].pass=this.value"></div></div>
+ <div class="wrow"><label>Share of work <span class="rv" id="wv${i}">${p.weight}%</span></label><input type="range" min="0" max="100" step="5" value="${p.weight}" oninput="P.pools[${i}].weight=+this.value;$('wv${i}').textContent=this.value+'%'"></div>
+ <div id="k${i}" style="display:${p.proto==2?'':'none'}"><label>SV2 authority public key (optional, base58)</label><input value="${esc(p.sv2key)}" oninput="P.pools[${i}].sv2key=this.value" placeholder="9bQHWXsQ2J9TRFTaxRh3KjoxdyLRfWVEy25YHtKF8y8gotLoCZZ">
+  <p class="note">With a key the pool's identity is verified (Noise NX + Schnorr). Without it the link is still encrypted but unauthenticated.</p></div>
+</div>`).join('');setMode(P.mode);poolLive()}
+function poolLive(){if(!S.pools)return;S.pools.forEach((p,i)=>{const d=$('pd'+i);if(!d)return;
+ d.className='dot '+(p.connected?'ok':p.enabled?'wait':'');$('ps'+i).textContent=p.status||'';
+ $('pl'+i).innerHTML=p.enabled?`<span><b>${p.workPct}%</b> of work</span><span><b>${hr(p.ghs).join(' ')}</b> est.</span><span>diff <b>${p.diff}</b></span>
+ <span title="Confirmed by pool responses: accepted / rejected">pool confirmed <b style="color:var(--green)">${p.accepted}</b> / <b style="color:var(--red)">${p.rejected}</b></span><span>best <b>${sfx(p.best)}</b></span><span title="Locally verified candidates (pool confirmation is separate)">local <b>${p.candidates||0}</b></span><span title="Written to pool transport">sent <b>${p.submitted||0}</b></span><span title="Awaiting pool response">pending <b>${p.pending||0}</b></span><span title="Not transmitted due to stale work, transport error or backlog">unsent <b>${p.notSubmitted||0}</b></span><span><b>${p.pingMs}</b> ms</span>${p.chipWorkers?`<span><b>${p.chipWorkers}</b> workers</span>`:''}${p.lagBlocks>=3&&S.pools.filter(x=>x.connected).length>1?`<span title="How long after your fastest pool this one sends work on a new block, over ${p.lagBlocks} blocks">new blocks <b>${p.lagMs<50?'first':'+'+(p.lagMs/1000).toFixed(1)+' s'}</b></span>`:''}${p.payout==2?`<span style="color:var(--green)">✓ pays you <b>${p.payoutPct}%</b></span>`:p.payout==3?'<span style="color:var(--red)">✗ coinbase doesn\'t pay your address</span>':''}${p.payoutBlocked?'<span style="color:var(--red)"><b>no work</b> (payout check)</span>':''}`:''})}
+async function savePools(){await act('/api/pools',JSON.stringify(P))}
+
+/* ---------------- screen preview + pages */
+const PAGES={d:'Dashboard',c:'Clock & weather',b:'Blocks & mempool',p:'Pools',x:'ASIC chips',s:'System (setup QR)',u:'Custom 1',v:'Custom 2',h:'History',r:'Bitcoin price',l:'Lottery ticket'};
+let order=[];
+function pagesFrom(str){const on=(str||'').split('').filter(c=>PAGES[c]);if(!on.includes('s'))on.push('s');
+ order=[...on.map(k=>({k,on:true})),...Object.keys(PAGES).filter(k=>!on.includes(k)).map(k=>({k,on:false}))];renderPages()}
+function renderPages(){$('plist').innerHTML=order.map((p,i)=>`<li class="${p.on?'':'dis'}"><input type="checkbox" style="width:auto" ${p.on?'checked':''} ${p.k=='s'?'disabled':''}
+ onchange="order[${i}].on=this.checked;renderPages()"><b>${PAGES[p.k]}</b><button class="btn alt sm" onclick="mv(${i},-1)">▲</button><button class="btn alt sm" onclick="mv(${i},1)">▼</button>
+ <button class="btn alt sm" onclick="showKind('${p.k}')" title="show on the miner">👁</button></li>`).join('');
+ const en=order.filter(p=>p.on);$('defpage').innerHTML=en.map((p,i)=>`<option value="${i}">${PAGES[p.k]}</option>`).join('');$('defpage').value=cfg.defpage||0}
+function mv(i,d){const j=i+d;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];renderPages()}
+async function savePages(){await act('/api/settings',JSON.stringify({pages:order.filter(p=>p.on).map(p=>p.k).join('')}));setTimeout(shot,800)}
+let shooting=false;
+function shot(){if(shooting||S.screen=='oled')return;  // an OLED can't be captured
+ shooting=true;const i=$('scr'),n=new Image();
+ n.onload=()=>{i.classList.toggle('small',n.naturalWidth<400);i.src=n.src;shooting=false};n.onerror=()=>{shooting=false};n.src='/api/screen.bmp?'+Date.now()}
+async function pageGo(d){const r=await (await fetch('/api/page',{method:'POST',body:JSON.stringify({dir:d})})).json();$('scrkind').textContent=PAGES[r.kind]||r.kind;shot()}
+async function showKind(k){const r=await (await fetch('/api/page',{method:'POST',body:JSON.stringify({kind:k})})).json();$('scrkind').textContent=PAGES[r.kind]||r.kind;shot()}
+// one capture at a time, only while the tab is visible: each frame is 300 kB
+setInterval(()=>{if(cur=='display'&&!document.hidden&&$('scrlive').checked&&!drag)shot()},3000);
+
+/* ---------------- layout editor */
+const WT={text:['Text',4,1],hashrate:['Hashrate',4,2],gauge:['Hash gauge',4,4],chart:['Hashrate chart',6,3],chiptemp:['ASIC temp',3,2],vrtemp:['VR temp',3,2],
+power:['Power',3,2],eff:['Efficiency',3,2],fan:['Fan',3,2],chips:['ASIC bars',4,3],clock:['Clock',6,3],date:['Date',4,1],weather:['Weather',5,3],
+shares:['Shares',3,2],bestdiff:['Best diff',3,2],height:['Block height',3,2],netdiff:['Network diff',3,2],reward:['Block reward',4,2],
+lasthash:['Live hash',6,3],blocks:['Mempool blocks',6,3],nextblock:['Next block fee',3,2],fees:['Fee rates',4,2],tuner:['Auto-tune',4,2],uptime:['Uptime',3,1]};
+let L={pages:[[],[]]},ep=0,sel=-1,drag=null;
+async function loadLayout(){L=await (await fetch('/api/layout')).json();while(L.pages.length<2)L.pages.push([]);drawCanvas()}
+$('pal').innerHTML=Object.entries(WT).map(([k,v])=>`<button onclick="addW('${k}')">+ ${v[0]}</button>`).join('');
+document.querySelectorAll('#edseg button').forEach(b=>b.onclick=()=>{ep=+b.dataset.p;sel=-1;document.querySelectorAll('#edseg button').forEach(x=>x.classList.toggle('on',x==b));drawCanvas()});
+function sample(t){const s=S;if(!s.chips)return'';switch(t){case'hashrate':case'gauge':return hr(s.hashrate).join(' ');case'chiptemp':return s.chipTemp.toFixed(0)+'°C';case'vrtemp':return s.vrTemp.toFixed(0)+'°C';
+ case'power':return s.power.toFixed(2)+' W';case'eff':return(s.power/(s.hashrate/1000||1)).toFixed(1)+' J/TH';case'fan':return s.fanPct+'%';case'clock':return new Date().toTimeString().slice(0,5);
+ case'date':return new Date().toDateString().slice(0,10);case'weather':return s.weather.valid?s.weather.temp.toFixed(0)+'° '+s.weather.text:'--';case'shares':return s.pool.accepted+' / '+s.pool.rejected;
+ case'bestdiff':return sfx(s.pool.bestDiff);case'height':return s.template.height;case'netdiff':return sfx(s.pool.networkDiff);case'reward':return s.template.rewardValid?s.template.reward.toFixed(3)+' '+(cfg.chain==1?'BCH':'BTC'):'Unavailable';
+ case'lasthash':return(s.lastHash||'').slice(0,20)+'…';case'nextblock':return'~'+(s.mempool.next[0]?.fee||0).toFixed(0)+' sat/vB';case'fees':return s.mempool.feeFast+' / '+s.mempool.feeEco;
+ case'tuner':return s.freq+' MHz';case'uptime':return dur(s.uptime);case'chips':return s.chips.map(c=>c.ghs.toFixed(0)).join(' · ');case'blocks':return'▣ ▣ ▣';case'chart':return'〰〰〰';default:return''}}
+function drawCanvas(){const c=$('canvas'),ws=L.pages[ep]||[];c.innerHTML=ws.map((w,i)=>`<div class="wd ${i==sel?'sel':''}" data-i="${i}" style="left:${w.x/12*100}%;top:${w.y/8*100}%;width:${w.w/12*100}%;height:${w.h/8*100}%">
+ <div><div class="c">${esc(WT[w.t]?.[0]||w.t)}</div><div class="v">${w.t=='text'?esc(w.txt||'Text'):esc(sample(w.t))}</div><span class="rs"></span></div></div>`).join('');props()}
+function props(){const w=(L.pages[ep]||[])[sel];if(!w){$('props').innerHTML='<p class="note">Select a widget to edit it.</p>';return}
+ $('props').innerHTML=`<label style="margin-top:0">Selected: <b style="color:var(--text)">${esc(WT[w.t]?.[0]||w.t)}</b> · ${w.w}×${w.h}</label>
+ ${w.t=='text'?`<input value="${esc(w.txt||'')}" maxlength="38" placeholder="Your text" oninput="L.pages[ep][sel].txt=this.value;drawCanvasKeep()">`:''}
+ <div class="btns"><button class="btn warn sm" onclick="L.pages[ep].splice(sel,1);sel=-1;drawCanvas()">Delete</button></div>`}
+function drawCanvasKeep(){const w=L.pages[ep][sel];const el=document.querySelector(`.wd[data-i="${sel}"] .v`);if(el)el.textContent=w.txt||'Text'}
+function overlaps(ws,skip,x,y,w,h){return ws.some((o,i)=>i!=skip&&x<o.x+o.w&&o.x<x+w&&y<o.y+o.h&&o.y<y+h)}
+function addW(t){const [_,w,h]=WT[t];const ws=L.pages[ep];if(ws.length>=16){toast('Max 16 widgets per page');return}
+ for(let y=0;y<=8-h;y++)for(let x=0;x<=12-w;x++)if(!overlaps(ws,-1,x,y,w,h)){ws.push({t,x,y,w,h});sel=ws.length-1;drawCanvas();return}
+ toast('No free space for that size — make room or shrink something')}
+$('canvas').addEventListener('pointerdown',e=>{const el=e.target.closest('.wd');if(!el){sel=-1;drawCanvas();return}
+ sel=+el.dataset.i;const w=L.pages[ep][sel],r=$('canvas').getBoundingClientRect();
+ drag={mode:e.target.classList.contains('rs')?'size':'move',sx:e.clientX,sy:e.clientY,o:{...w},cw:r.width/12,ch:r.height/8};
+ e.target.setPointerCapture?.(e.pointerId);drawCanvas()});
+window.addEventListener('pointermove',e=>{if(!drag)return;const w=L.pages[ep][sel],dx=Math.round((e.clientX-drag.sx)/drag.cw),dy=Math.round((e.clientY-drag.sy)/drag.ch);let n={...w};
+ if(drag.mode=='move'){n.x=Math.max(0,Math.min(12-w.w,drag.o.x+dx));n.y=Math.max(0,Math.min(8-w.h,drag.o.y+dy))}
+ else{n.w=Math.max(1,Math.min(12-w.x,drag.o.w+dx));n.h=Math.max(1,Math.min(8-w.y,drag.o.h+dy))}
+ if(!overlaps(L.pages[ep],sel,n.x,n.y,n.w,n.h)&&(n.x!=w.x||n.y!=w.y||n.w!=w.w||n.h!=w.h)){Object.assign(w,n);drawCanvas()}});
+window.addEventListener('pointerup',()=>{drag=null});
+async function saveLayout(){await act('/api/layout',JSON.stringify(L));const k=ep?'v':'u';
+ if(!order.find(p=>p.k==k&&p.on)){order.find(p=>p.k==k).on=true;renderPages();await savePages()}setTimeout(()=>showKind(k),500)}
+function clearLayout(){if(confirm('Remove all widgets from this page?')){L.pages[ep]=[];sel=-1;drawCanvas()}}
+
+/* ---------------- logs */
+let logSince=0,logLines=[],logPaused=false,logTimer,logBoot=0;
+// "I (1234) tag: ..." carries milliseconds since boot. With the miner's current
+// uptime from the same poll, that becomes a clock time, which is shorter than the
+// raw counter after the first day and readable on a phone. The full date is on hover.
+function logStamp(l){const m=l.match(/^([EWID]) \((\d+)\) /);if(!m||!logBoot)return{cls:(m||[])[1]||'',html:esc(l)};
+ const d=new Date(logBoot+ +m[2]),t=d.toTimeString().slice(0,8);
+ return{cls:m[1],html:`<span class="lt" title="${d.toLocaleString()}">${t}</span> ${m[1]} ${esc(l.slice(m[0].length))}`}}
+function renderLog(){const f=$('logf').value.toLowerCase(),c=$('console'),stick=c.scrollTop+c.clientHeight>=c.scrollHeight-30;
+ c.innerHTML=logLines.filter(l=>!f||l.toLowerCase().includes(f)).slice(-800).map(l=>{const s=logStamp(l);return `<div class="${s.cls}">${s.html}</div>`}).join('');
+ if(stick)c.scrollTop=c.scrollHeight}
+$('logf').oninput=renderLog;
+async function pollLogs(){clearTimeout(logTimer);if(cur!='system')return;
+ if(!logPaused){try{const r=await (await fetch('/api/logs?since='+logSince)).json();if(r.ms)logBoot=Date.now()-r.ms;if(r.text){const parts=r.text.split('\n');
+  if(logLines.length&&logSince)logLines[logLines.length-1]+=parts.shift();logLines.push(...parts);if(logLines.length>2000)logLines=logLines.slice(-1500);renderLog()}logSince=r.next}catch(e){}}
+ logTimer=setTimeout(pollLogs,1000)}
+
+/* ---------------- chart: hashrate / temp / power, last hour or 24 h; best shares */
+let cMetric='hashrate',cRange='hour',HOUR=null,DAY=null,HP=null;  // HP: hover points [x, y, value, seconds ago]
+const cSeg=(id,attr,set)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{set(b.dataset[attr]);document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x==b));drawChart()});
+cSeg('metseg','m',v=>cMetric=v);cSeg('rangeseg','r',v=>cRange=v);
+async function chart(){try{HOUR=await (await fetch('/api/history')).json()}catch(e){return}if(cRange=='hour')drawChart()}
+async function loadDay(){try{DAY=await (await fetch('/api/stats')).json()}catch(e){return}if(cRange=='day')drawChart()}
+const cFmt=x=>cMetric=='hashrate'?hr(x).join(' '):cMetric=='temp'?x.toFixed(1)+' °C':x.toFixed(1)+' W';
+const cAgo=s=>s<30?'now':s<3600?`${Math.round(s/60)} min ago`:`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min ago`;
+function drawChart(){const c=$('chart'),D=cRange=='hour'?HOUR:DAY,v=D&&D[cMetric]||[],step=D?D.step:30,W=c.clientWidth||600,H=c.clientHeight||150;
+ $('ctitle').textContent=`${{hashrate:'Hashrate',temp:'ASIC temp',power:'Power'}[cMetric]} · last ${cRange=='hour'?'hour':'24 hours'}`;
+ $('eff').style.display=cMetric=='hashrate'?'':'none';
+ const pts=v.map((y,i)=>[v.length>1?i/(v.length-1)*W:W,y,i]).filter(p=>p[1]>0);
+ $('cnote').textContent=cRange=='hour'?`${pts.length} points, one every 30 s`:pts.length?`${pts.length} points, one per ${step/60} minutes · since boot, up to 24 h`:'';
+ if(pts.length<2){HP=null;c.innerHTML=`<text x="${W/2}" y="${H/2}" style="fill:var(--axis)" text-anchor="middle" font-size="12">${cRange=='hour'?'Collecting data — first point after 30 s':'First point after 5 minutes of mining'}</text>`;return}
+ const pad=cRange=='hour'?.08:.05,mx=Math.max(...pts.map(p=>p[1]))*(1+pad),mn=Math.min(...pts.map(p=>p[1]))*(1-pad),y=q=>H-6-(q-mn)/(mx-mn||1)*(H-16);
+ const line=pts.map(p=>`${p[0].toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+ HP=pts.map(p=>[p[0],y(p[1]),p[1],(v.length-1-p[2])*step]);
+ c.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ c.innerHTML=`<defs><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--chart)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--chart)" stop-opacity="0"/></linearGradient></defs>
+ ${[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${H*f}" y2="${H*f}" style="stroke:var(--track)"/>`).join('')}
+ <polygon points="${pts[0][0]},${H} ${line} ${pts[pts.length-1][0]},${H}" fill="url(#cf)"/>
+ <polyline points="${line}" fill="none" style="stroke:var(--chart)" stroke-width="1.4" stroke-linejoin="round" filter="url(#glow)"/>
+ <text x="${W-4}" y="12" style="fill:var(--axis)" font-size="11" text-anchor="end">max ${cFmt(mx/(1+pad))}</text><text x="${W-4}" y="${H-4}" style="fill:var(--axis)" font-size="11" text-anchor="end">min ${cFmt(mn/(1-pad))}</text>
+ <g id="chh" style="display:none"><line id="chhl" y1="0" y2="${H}" style="stroke:var(--axis)" stroke-dasharray="3 3"/><circle id="chhd" r="3.5" style="fill:var(--chart);stroke:var(--panel)" stroke-width="1.5"/>
+ <text id="chht" style="fill:var(--text)" font-size="11" font-weight="700"></text></g>`}
+$('chart').addEventListener('pointermove',e=>{if(!HP)return;const c=$('chart'),r=c.getBoundingClientRect(),W=c.viewBox.baseVal.width||r.width,x=(e.clientX-r.left)/r.width*W;
+ let p=HP[0];for(const q of HP)if(Math.abs(q[0]-x)<Math.abs(p[0]-x))p=q;
+ const t=$('chht'),right=p[0]>W/2;
+ $('chh').style.display='';$('chhl').setAttribute('x1',p[0]);$('chhl').setAttribute('x2',p[0]);$('chhd').setAttribute('cx',p[0]);$('chhd').setAttribute('cy',p[1]);
+ t.textContent=`${cFmt(p[2])} · ${cAgo(p[3])}`;t.setAttribute('x',right?p[0]-8:p[0]+8);t.setAttribute('y',Math.max(26,p[1]-10));t.setAttribute('text-anchor',right?'end':'start')});
+$('chart').addEventListener('pointerleave',()=>{const g=$('chh');if(g)g.style.display='none'});
+// "14:05" today, "27 Oct 14:05" before
+const when=t=>{const d=new Date(t*1000),hm=d.toTimeString().slice(0,5);return d.toDateString()==new Date().toDateString()?hm:d.getDate()+' '+d.toLocaleString('en',{month:'short'})+' '+hm};
+async function loadScores(){let a;try{a=await (await fetch('/api/scoreboard')).json()}catch(e){return}
+ $('scorecount').textContent=a.length?'top '+a.length:'none yet';
+ $('scores').innerHTML=a.length?'<tr><th>#</th><th class="r">Difficulty</th><th>Found</th><th class="r">Pool</th><th class="r">Chip</th></tr>'+a.map((s,i)=>`<tr><td>${i+1}</td><td class="r"><b>${sfx(s.diff)}</b></td>
+  <td>${s.time?when(s.time):'up '+dur(s.uptime)}</td><td class="r">${s.pool+1}</td><td class="r">${s.chip>=0?s.chip+1:'-'}</td></tr>`).join(''):'<tr><td class="meta">Shares the chips find show up here, best first.</td></tr>'}
+async function resetScores(){if(!confirm('Clear the best shares list and the best difficulty?'))return;await act('/api/scoreboard',JSON.stringify({reset:true}));loadScores()}
+
+/* ---------------- Wi-Fi scan */
+async function scanWifi(){$('wscan').textContent='scanning…';$('wlist').innerHTML='';let a=[];try{a=await (await fetch('/api/wifi/scan')).json()}catch(e){}
+ $('wscan').textContent=a.length?a.length+' networks':'none found, try again';
+ $('wlist').innerHTML=a.map(n=>`<button type="button" data-s="${esc(n.ssid)}"><b>${esc(n.ssid)}</b><span>${n.secure?'🔒 ':''}${n.rssi} dBm</span></button>`).join('');
+ $('wlist').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ssidin').value=b.dataset.s;$('wlist').innerHTML='';document.querySelector('[name=wpass]').focus()})}
+
+/* Weather icon: six drawings reused across the WMO code groups the screen uses */
+function wxIcon(c,day){const W='var(--text)',O='var(--orange)',B='var(--cyan)',D='var(--dim)';
+ const sun=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${O}"/>`+[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180,x1=x+Math.cos(t)*(r+3),y1=y+Math.sin(t)*(r+3),x2=x+Math.cos(t)*(r+7),y2=y+Math.sin(t)*(r+7);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${O}" stroke-width="2.5" stroke-linecap="round"/>`}).join('');
+ const moon=(x,y,r)=>`<path d="M${x+r*0.2} ${y-r} a${r} ${r} 0 1 0 ${r*0.8} ${r*1.6} a${r*0.75} ${r*0.75} 0 1 1 -${r*0.8} -${r*1.6}z" fill="${W}"/>`;
+ const cloud=(y,col)=>`<path d="M14 ${y+10} h20 a7 7 0 0 0 0-14 a10 10 0 0 0-19-3 a8.5 8.5 0 0 0-1 17z" fill="${col}"/>`;
+ const drops=c=>[18,25,32].map(x=>`<line x1="${x}" y1="36" x2="${x-2}" y2="43" stroke="${B}" stroke-width="2.5" stroke-linecap="round"/>`).join('');
+ const flakes=[18,25,32].map(x=>`<circle cx="${x}" cy="40" r="2" fill="${W}"/>`).join('');
+ const bolt=`<path d="M25 32 l-5 9 h5 l-2 7 7-10 h-5 l3-6z" fill="${O}"/>`;
+ const body=c==0?(day?sun(24,24,9):moon(24,24,10)):c<=2?(day?sun(31,15,6):moon(31,15,7))+cloud(26,D):c<=48?cloud(26,D):c>=95?cloud(24,D)+bolt:(c>=71&&c<=77)||c==85||c==86?cloud(22,D)+flakes:cloud(22,D)+drops();
+ return `<svg viewBox="0 0 48 48" width="48" height="48">${body}</svg>`}
+
+/* Wi-Fi signal as bars and a word; dBm means little on its own */
+function wifiSig(r){const q=r>=-55?[4,'Excellent','green']:r>=-65?[3,'Good','green']:r>=-75?[2,'Fair','orange']:[1,'Poor','red'];
+ const bars=[4,7,10,13].map((h,i)=>`<rect x="${i*4}" y="${13-h}" width="3" height="${h}" rx="1" fill="${i<q[0]?'var(--'+q[2]+')':'var(--line)'}"/>`).join('');
+ return `<span title="${r} dBm. Closer to 0 is stronger: better than -65 is good, worse than -75 can drop shares." style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="13" viewBox="0 0 15 13">${bars}</svg><b style="color:var(--${q[2]})">${q[1]}</b><small class="meta">${r} dBm</small></span>`}
+
+/* ---------------- self-test */
+let stTimer;
+async function runSelftest(){await act('/api/selftest');pollSelftest()}
+async function pollSelftest(){clearTimeout(stTimer);let r;try{r=await (await fetch('/api/selftest')).json()}catch(e){return}
+ const L={wait:'wait',run:'…',pass:'pass',warn:'warn',fail:'fail'};
+ $('stlist').innerHTML=r.running||r.done?r.steps.map(s=>`<b class="${s.state}">${L[s.state]}</b><span>${esc(s.name)}<i>${esc(s.detail)}</i></span>`).join(''):'';
+ const t=$('stres');t.textContent=r.running?'running':r.done?(r.passed?'passed':'failed'):'not run';t.style.color=r.running?'var(--orange)':r.done?(r.passed?'var(--green)':'var(--red)'):'';
+ $('stbtn').disabled=r.running;if(r.running)stTimer=setTimeout(pollSelftest,2000)}
+
+/* ---------------- notifications */
+const NEV=[[1,'Block found'],[2,'New best share'],[4,'Faults and power cuts'],[8,'No pool for 5 minutes'],[16,'Miner started'],[32,'Time to clean the heatsink'],[64,'Daily report']];
+function notifyForm(){$('nevents').innerHTML=NEV.map(([b,n])=>`<label><input type="checkbox" data-b="${b}" ${cfg.notify&b?'checked':''}>${n}</label>`).join('');
+ $('ndiscord').value='';$('ndiscord').placeholder=cfg.discordSet?'saved (hidden), paste a new one to replace':'https://discord.com/api/webhooks/...';
+ $('ntgtoken').value='';$('ntgtoken').placeholder=cfg.tgSet?'saved (hidden)':'123456789:AA...';$('ntgchat').value=cfg.tgchat||'';$('nrephour').value=cfg.rephour??8}
+async function saveNotify(){const box=document.querySelectorAll('#nevents input');let n=0;box.forEach(e=>{if(e.checked)n|=+e.dataset.b});
+ // no switches drawn (the settings didn't load): leave the saved events alone (#91)
+ const body={discord:$('ndiscord').value.trim(),tgtoken:$('ntgtoken').value.trim(),tgchat:$('ntgchat').value.trim(),rephour:+$('nrephour').value};if(box.length)body.notify=n;
+ if(box.length&&!n&&!confirm('Every event is switched off: only test messages will be sent. Save anyway?'))return;
+ await act('/api/settings',JSON.stringify(body));loadCfg()}
+async function clearNotify(){if(!confirm('Remove the Discord webhook and the Telegram bot?'))return;await act('/api/settings',JSON.stringify({notifyClear:true}));loadCfg()}
+
+/* ---------------- two-factor login */
+async function otpPost(b){const r=await fetch('/api/otp',{method:'POST',body:JSON.stringify(b)});return r.json().catch(()=>({error:'Request failed'}))}
+async function loadOtp(){let o;try{o=await (await fetch('/api/otp')).json()}catch(e){return}const st=$('otpst'),box=$('otpbox');
+ st.textContent=o.enabled?'on':'off';st.style.color=o.enabled?'var(--green)':'';
+ if(o.enabled){box.innerHTML=`<p class="note" style="margin-top:0">Changes to this miner need a code from your authenticator app. You are ${o.session?'logged in on this browser (for 12 hours or until a reboot)':'not logged in on this browser'}.</p>
+  <div class="btns">${o.session?'<button class="btn alt" onclick="otpLogout()">Log out</button>':'<button class="btn alt" onclick="askLogin().then(loadOtp)">Log in</button>'}</div>
+  <label>Turn it off: current code</label><div class="btns"><input id="otpoff" inputmode="numeric" maxlength="6" style="max-width:140px" placeholder="123456"><button class="btn warn" onclick="otpDisable()">Turn off</button></div>`}
+ else box.innerHTML=`<p class="note" style="margin-top:0">Anyone on your network can change this miner's settings. With two-factor login, changes need a 6-digit code from an authenticator app (Google Authenticator, Aegis, 1Password, ...). The miner needs internet time for the codes to match.${o.clock?'':' <b>Its clock isn\'t set yet.</b>'}</p>
+  <p class="note">If you lose the app, the only way back in is reflashing with Erase.</p><div class="btns"><button class="btn" onclick="otpSetup()">Set up two-factor login</button></div><div id="otpnew"></div>`}
+async function otpSetup(){const r=await otpPost({action:'setup'});if(r.error){toast(r.error);return}
+ $('otpnew').innerHTML=`<div class="qr">${r.svg}</div><p class="note">Scan this with your authenticator app, or enter the key by hand: <b style="font-family:monospace;color:var(--text);word-break:break-all">${esc(r.secret)}</b></p>
+  <label>Code from the app</label><div class="btns"><input id="otpcode" inputmode="numeric" maxlength="6" style="max-width:140px" placeholder="123456"><button class="btn" onclick="otpConfirm()">Turn on</button></div>`}
+async function otpConfirm(){const r=await otpPost({action:'confirm',code:$('otpcode').value.trim()});if(r.error){toast(r.error);return}setSess(r.token);toast('Two-factor login is on.');loadOtp()}
+async function otpDisable(){const r=await otpPost({action:'disable',code:$('otpoff').value.trim()});if(r.error){toast(r.error);return}setSess('');toast('Two-factor login is off.');loadOtp()}
+async function otpLogout(){await otpPost({action:'logout'});setSess('');loadOtp()}
+
+/* ---------------- firmware upload */
+const drop=$('drop'),file=$('file');drop.onclick=()=>file.click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');upload(e.dataTransfer.files[0])};file.onchange=()=>upload(file.files[0]);
+function upload(f){if(!f)return;if(!confirm(`Install ${f.name} (${(f.size/1024|0)} kB)? The miner will reboot.`))return;
+ const x=new XMLHttpRequest(),pb=$('prog');pb.style.display='block';x.upload.onprogress=e=>pb.firstChild.style.width=(100*e.loaded/e.total)+'%';
+ x.onload=()=>toast(x.responseText);x.onerror=()=>toast('Upload failed');x.open('POST','/api/ota');x.setRequestHeader('X-AxeForge','1');if(SESS)x.setRequestHeader('X-AxeForge-Session',SESS);
+ x.onload=()=>{if(x.status==401){toast('Log in first, then upload again');askLogin()}else toast(x.responseText)};x.send(f)}
+
+function renderHardwareReferences(h){
+  // A photo is an aid, not proof of PCB revision, cooling or safe power limits.
+  const parts=String(h?.signature||'').split('|');
+  const family=parts[0]==='nerdoctaxegamma';
+  const regulator=String(h?.detectedRegulator||'').toUpperCase();
+  const asics=Number(h?.expectedAsics);
+  const model=String(h?.asic||'').toUpperCase();
+  const coherent=family && h?.regulatorVerified===true && parts.length===4
+    && parts[1].toUpperCase()===regulator && Number(parts[2])===asics
+    && parts[3].toUpperCase()===model && asics===8 && model==='BM1370';
+  const six=coherent && regulator==='TPS53667';
+  const four=coherent && regulator==='TPS53647';
+  $('hwref6').hidden=!six;
+  $('hwref4').hidden=!four;
+  $('hwrefunknown').hidden=six||four;
+  const label=six?'NerdOctaxe Gamma: TPS53667 six-phase / 8 × BM1370'
+    :four?'NerdOctaxe Gamma: TPS53647 four-phase / 8 × BM1370'
+    :'No supported photograph set for this electrical identity';
+  $('hwprofile').textContent=label+' (PCB revision not electronically detected)';
+  $('hwrefsummary').textContent=six?'Showing six-phase examples. Rev 3.4 design documentation is linked separately; the assembled photo has an unverified PCB revision.'
+    :four?'Showing only earlier four-phase examples; six-phase references are hidden.'
+    :'Hardware identity cannot safely select revision-specific photographs.';
+  // Assign remote images only for the matched, verified electrical family.
+  // Offline text is always present, even when a remote image fails to load.
+  // Hidden + loading="lazy" can prevent a remote image request from starting.
+  // Load it eagerly in a separate Image object, then reveal the DOM image.
+  for(const group of [six?'hwref6':null,four?'hwref4':null].filter(Boolean)){
+    document.querySelectorAll('#'+group+' img[data-remote]').forEach(img=>{
+      if(img.dataset.started)return;
+      img.dataset.started='1';
+      const fallback=img.parentElement.querySelector('.hw-offline');
+      const detail=fallback?.querySelector('small');
+      const photoUrl=img.getAttribute('data-remote');
+      if(detail)detail.textContent='Loading reference photograph from the original source…';
+      const preloader=new Image();
+      preloader.loading='eager';
+      preloader.decoding='async';
+      preloader.onload=()=>{
+        img.loading='eager';
+        img.src=photoUrl;
+        img.hidden=false;
+        if(fallback)fallback.hidden=true;
+        img.dataset.photoStatus='loaded';
+      };
+      preloader.onerror=()=>{
+        img.hidden=true;
+        if(fallback)fallback.hidden=false;
+        if(detail)detail.textContent='Photo unavailable from its original website. Use the source link below. This panel is an identification aid, not a PCB photograph.';
+        img.dataset.photoStatus='unavailable';
+      };
+      preloader.src=photoUrl;
+    });
+  }
+}
+let HW=null;
+async function loadHardware(){
+ try{
+  HW=await (await fetch('/api/hardware')).json();
+  if(!HW.signature){$('hwconfirmcard').style.display='none';return}
+  $('hwconfirmcard').style.display='';
+  $('hwboard').textContent=(HW.compiledName||HW.compiledBoard)+' (build-selected)';
+  $('hwreg').textContent=HW.detectedRegulator+(HW.regulatorVerified?' (PMBus + board strap agree)':' (UNVERIFIED)');
+  $('hwfailed').style.display=HW.regulatorVerified?'none':'';
+  $('hwissue').textContent=HW.detectionIssue||'Identification unavailable';
+  $('hwasics').textContent=HW.expectedAsics+' × '+HW.asic;
+  renderHardwareReferences(HW);
+  $('hwstatus').textContent=HW.approved?'Confirmed — '+HW.cooling:'NOT CONFIRMED — ASIC power OFF';
+  const confirmed=Boolean(HW.approved && HW.regulatorVerified);
+  const hasApproval=Boolean(HW.approved);
+  $('hwintro').textContent=confirmed
+    ? 'Saved hardware and cooling approval is active. Mining may run under normal thermal, power and fault protections; no reconfirmation is needed.'
+    : hasApproval
+    ? 'Saved approval exists, but current regulator verification has failed. Mining must remain disabled until the hardware fault is resolved.'
+    : 'ASIC power remains OFF until the hardware identity and physical cooling are confirmed. The board build selection alone cannot identify cooling.';
+  $('hwconfirmcard').style.borderColor=confirmed?'var(--border)':'var(--orange)';
+  $('hw-wifi-first').style.display=hasApproval?'none':'';
+  $('hwinspection').style.display=hasApproval?'none':'';
+  $('hwbuttonrow').style.display=hasApproval?'none':'';
+  $('hwlockednote').style.display=hasApproval?'':'none';
+  $('hwstart').textContent=HW.tuneStartVerified
+    ? HW.tuneStartFreq+' MHz / '+HW.tuneStartMv+' mV (verified board + VRM + '+HW.cooling+')'
+    : 'Unavailable until hardware and cooling are confirmed';
+  $('hwcool').disabled=HW.approved;
+  $('hwcheck').disabled=HW.approved;
+  $('hwbtn').disabled=HW.approved||!HW.regulatorVerified;
+  if(HW.approved)$('hwcool').value=HW.cooling;
+  if(!HW.approved)tab('system');
+ }catch(e){console.warn('Hardware status unavailable',e)}
+}
+async function confirmHardware(){
+ if(!HW||HW.approved||!HW.regulatorVerified)return;
+ const cooling=$('hwcool').value;
+ if(!cooling||!$('hwcheck').checked){toast('Select cooling and confirm the physical inspection.');return}
+ const confirmText=prompt('Type CONFIRM HARDWARE to approve '+HW.compiledBoard+' / '+HW.detectedRegulator+' / '+cooling+' cooling.');
+ if(confirmText!=='CONFIRM HARDWARE')return;
+ try{
+  const r=await fetch('/api/hardware',{method:'POST',body:JSON.stringify({signature:HW.signature,cooling,confirm:confirmText})});
+  const msg=await r.text();toast(msg);
+  if(r.ok)$('hwbtn').disabled=true;
+ }catch(e){toast('Hardware confirmation failed. No settings changed.')}
+}
+loadCfg().then(async()=>{tick();const h=location.hash.slice(1);if(titles[h])tab(h);await loadHardware()});loadPools();loadLayout();chart();loadDay();
+setInterval(()=>{if(!document.hidden&&cur=='dash')loadDay();if(!document.hidden&&cur=='pools')loadScores()},60000);
+setInterval(()=>{if(!document.hidden)tick()},2000);setInterval(()=>{if(!document.hidden)chart()},30000);
+</script></body></html>

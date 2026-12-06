@@ -1,0 +1,14 @@
+# nerdoctaxegamma build. Used on top of sdkconfig.defaults:
+#   idf.py -B build_nerdoctaxegamma -D SDKCONFIG=build_nerdoctaxegamma/sdkconfig \
+#          -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.nerdoctaxegamma" build
+CONFIG_AF_BOARD_NERDOCTAXEGAMMA=y
+CONFIG_AF_MAX_FREQ_MHZ=800
+CONFIG_AF_MAX_CORE_MV=1300
+CONFIG_AF_MIN_CORE_MV=1100
+CONFIG_AF_MAX_CHIP_TEMP=68
+CONFIG_AF_CRIT_CHIP_TEMP=80
+CONFIG_AF_MAX_VR_TEMP=85
+CONFIG_AF_CRIT_VR_TEMP=100
+CONFIG_AF_MAX_POWER_W=250
+CONFIG_AF_G67_MAX_FREQ_MHZ=1000
+CONFIG_AF_G67_MAX_POWER_W=250
